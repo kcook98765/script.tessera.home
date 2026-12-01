@@ -17,7 +17,7 @@ See the [user guide](docs/USER-GUIDE.md) for installation, editing and recovery.
 
 ## Add content
 
-On a supported native Movies, TV or Music library row, open its context menu and choose **Add to Tessera**. When the paired skin also offers that action, choose **Add to Tessera Home (standalone)** for this separate canvas. For a film or show with verified cast, choose an actor from the same context action; it does not add a button to Kodi's cast view.
+Open **Movies** from the Tessera Home canvas. In Kodi’s native Movies library, open an eligible movie’s context menu and choose **Add to Tessera**. Back returns to the canvas when Kodi preserves its window history. The action is available during that Movies visit. In the canvas, **Edit Home → Tile → Add content tile** lets you select TV, music and other supported media, including actors. If the paired skin offers both actions, the separate canvas uses **Add to Tessera Home (standalone)**.
 
 To add a **Kodi favourite**, a **Favourites collection**, or a simple movie **Smart playlist**, use **Edit Home → Tile → Add content tile**. You can also generate a page from supported favourites or a supported smart playlist under **Canvas → Add page**. A favourite or playlist row itself does not prove library identity and is not a context source. The canvas does not infer video, music or actor metadata from plug-in rows. The explicit video add-on shortcut picker is separate and is limited to supported roots or folders.
 

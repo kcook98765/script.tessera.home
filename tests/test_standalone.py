@@ -11,7 +11,8 @@ from unittest import TestCase
 from unittest.mock import Mock, patch
 from xml.etree import ElementTree as ET
 
-from resources.lib.identity import ADDON_ID, HOME_WINDOW
+from resources.lib.identity import (ADDON_ID, HOME_WINDOW, MOVIES_CONTEXT_PROPERTY,
+                                    MOVIES_CONTEXT_SCOPE, MOVIES_CONTEXT_VISIBLE)
 from resources.lib import renderer, visual_selector
 from resources.lib.canvasstore import CanvasStore
 from resources.lib.editor import Launcher
@@ -33,9 +34,21 @@ class StandaloneBoundaries(TestCase):
         self.assertNotEqual(context[0].get('library'), context[1].get('library'))
         generic, paired = [n.findtext('visible', '') for n in context]
         self.assertEqual(generic, '!' + paired)
-        for term in ('Integer.IsGreater(ListItem.DBID,0)', 'String.IsEmpty(Container.PluginName)',
-                     'Window.IsActive(videos)', 'Window.IsActive(music)', 'videodb://', 'musicdb://'):
-            self.assertIn(term, paired)
+
+    def test_native_context_visibility_fails_closed_for_both_labels(self):
+        items = ET.parse(ROOT / 'addon.xml').findall("extension[@point='kodi.context.item']/menu/item")
+        # Exact conjunction: neither label may negate or OR around the safety gate.
+        expected = (f'String.IsEqual(Window(home).Property({MOVIES_CONTEXT_PROPERTY}),true) + '
+                    'Window.IsActive(videos) + Container.Content(movies) + '
+                    'String.StartsWith(Container.FolderPath,videodb://movies/) + '
+                    'Integer.IsGreater(ListItem.DBID,0) + String.IsEmpty(Container.PluginName) + '
+                    'String.IsEqual(ListItem.DBType,movie)')
+        self.assertEqual(MOVIES_CONTEXT_VISIBLE, expected)
+        self.assertTrue(MOVIES_CONTEXT_PROPERTY.startswith(ADDON_ID + '.'))
+        for item in items:
+            label_scope, gate = item.findtext('visible').split('] + ', 1)
+            self.assertTrue(label_scope.endswith('System.AddonIsEnabled(script.mosaic.layout)'))
+            self.assertEqual(gate, expected)
 
     def test_program_launch_is_explicit(self):
         launch = Mock()
@@ -113,7 +126,9 @@ class StandaloneBoundaries(TestCase):
             self.assertFalse(ui.grid.history)
 
     def test_pump_obeys_native_return_and_termination(self):
-        for outcome in ('back', 'playback', 'home', 'caller', 'profile', 'skin', 'stale', 'abort'):
+        for outcome in ('back', 'playback', 'home', 'caller', 'profile', 'skin', 'stale', 'abort',
+                        'tvshows', 'music', 'settings', 'wrong-scope', 'wrong-window', 'exception',
+                        'setup-failure', 'unverified', 'leave-movies'):
             with self.subTest(outcome=outcome), TemporaryDirectory() as directory, ExitStack() as ui_lease:
                 with patch.dict(sys.modules, dict(xbmc=Mock(), xbmcaddon=Mock(), xbmcvfs=Mock(),
                                                   xbmcgui=SimpleNamespace(WindowXML=object))):
@@ -122,24 +137,41 @@ class StandaloneBoundaries(TestCase):
                 current = caller
                 scope = ['profile', 'skin']
                 aborted = False
+                movies_scope = outcome != 'wrong-scope'
+                waits = 0
                 props = {}
+                home_props = {MOVIES_CONTEXT_PROPERTY: 'stale'}
+                home = Mock()
+                home.getProperty.side_effect = lambda key: home_props.get(key, '')
+                home.clearProperty.side_effect = lambda key: home_props.pop(key, None)
+                home.setProperty.side_effect = home_props.__setitem__
                 window = Mock(init_pending=False)
                 ui = Mock(done=False, scene=None, target=None, editing=False, grid=Mock(pending=False))
 
                 def show():
                     nonlocal current
+                    if current == caller:
+                        self.assertNotIn(MOVIES_CONTEXT_PROPERTY, home_props)
+                    if outcome == 'setup-failure':
+                        raise RuntimeError('setup failed')
                     current = active
                     window.init_pending = True
+                    if outcome == 'unverified':
+                        props.clear()
 
                 def close():
                     nonlocal current
+                    self.assertNotIn(MOVIES_CONTEXT_PROPERTY, home_props)
                     current = caller
 
                 def activate():
                     nonlocal current
-                    current = 12005 if outcome == 'playback' else 10025
+                    self.assertNotIn(MOVIES_CONTEXT_PROPERTY, home_props)
+                    current = (12005 if outcome == 'playback' else
+                               10002 if outcome == 'wrong-window' else 10025)
 
                 def handle(event, *_):
+                    self.assertNotIn(MOVIES_CONTEXT_PROPERTY, home_props)
                     if event == 'init':
                         ui.scene = Mock(flights=False)
                         window.events.append(('back' if ui.reload_after_visit.called else 'select', None))
@@ -147,19 +179,30 @@ class StandaloneBoundaries(TestCase):
                         if outcome == 'playback':
                             activate()
                         else:
-                            ui.target = 'movies'
+                            ui.target = outcome if outcome in ('tvshows', 'music', 'settings') else 'movies'
                     elif event == 'back':
                         ui.done = True
 
                 def wait(seconds):
-                    nonlocal current, aborted
+                    nonlocal current, aborted, movies_scope, waits
+                    waits += 1
                     self.assertEqual(seconds, 0.25)
-                    self.assertIn(current, (10025, 12005))
+                    self.assertIn(current, (10025, 12005, 10002))
+                    eligible = outcome not in ('playback', 'tvshows', 'music', 'settings',
+                                               'wrong-scope', 'wrong-window')
+                    eligible = eligible and movies_scope
+                    self.assertEqual(home_props.get(MOVIES_CONTEXT_PROPERTY), 'true' if eligible else None)
                     with ExitStack() as context:
                         self.assertTrue(try_lease(context, Path(directory), 'ui'))
+                    if outcome == 'exception':
+                        raise RuntimeError('parked failure')
+                    if outcome == 'leave-movies' and waits == 1:
+                        movies_scope = False
+                        return False
                     # Stale input must not become the first action on return.
                     window.events.append(('select', None))
-                    if outcome in ('back', 'playback'):
+                    if outcome in ('back', 'playback', 'tvshows', 'music', 'settings',
+                                   'wrong-scope', 'wrong-window', 'leave-movies'):
                         show()
                     elif outcome == 'home':
                         current = HOME_WINDOW
@@ -182,19 +225,74 @@ class StandaloneBoundaries(TestCase):
                 ui.handle.side_effect = handle
                 monitor = Mock(waitForAbort=Mock(side_effect=wait), abortRequested=lambda: aborted)
                 xbmc = Mock(Monitor=Mock(return_value=monitor), executebuiltin=Mock(side_effect=lambda *_: activate()),
-                            getCondVisibility=lambda _: current == 12005)
+                            getCondVisibility=lambda condition: (current == 10025 and movies_scope
+                                                                 if condition == MOVIES_CONTEXT_SCOPE
+                                                                 else current == 12005))
                 gui = SimpleNamespace(getCurrentWindowId=lambda: current,
-                                      Window=lambda id_: window if id_ == active else Mock())
+                                      Window=lambda id_: window if id_ == active else home)
                 self.assertTrue(try_lease(ui_lease, Path(directory), 'ui'))
+                real_lease = try_lease
+
+                def lease(stack, temp, kind):
+                    # Readiness must disappear before attempting foreground reacquisition.
+                    self.assertNotIn(MOVIES_CONTEXT_PROPERTY, home_props)
+                    return real_lease(stack, temp, kind)
+
                 with patch.multiple(launcher, xbmc=xbmc, xbmcgui=gui, Launcher=Mock(return_value=ui),
-                                    TesseraWindow=Mock(return_value=window), environment=lambda: tuple(scope)):
-                    self.assertIsNone(launcher.run_window(str(ROOT), CanvasStore(directory), caller,
-                                                          tuple(scope), Path(directory), ui_lease))
-                returned = outcome in ('back', 'playback')
+                                    TesseraWindow=Mock(return_value=window), environment=lambda: tuple(scope),
+                                    try_lease=lease):
+                    args = (str(ROOT), CanvasStore(directory), caller, tuple(scope), Path(directory), ui_lease)
+                    if outcome in ('exception', 'setup-failure'):
+                        with self.assertRaises(RuntimeError):
+                            launcher.run_window(*args)
+                    else:
+                        self.assertIsNone(launcher.run_window(*args))
+                self.assertNotIn(MOVIES_CONTEXT_PROPERTY, home_props)
+                returned = outcome in ('back', 'playback', 'tvshows', 'music', 'settings',
+                                       'wrong-scope', 'wrong-window', 'leave-movies')
                 self.assertEqual(ui.reload_after_visit.call_count, int(returned))
                 self.assertEqual(window.close.call_count, int(returned))
-                self.assertEqual(xbmc.executebuiltin.call_count, int(outcome != 'playback'))
+                self.assertEqual(xbmc.executebuiltin.call_count,
+                                 int(outcome not in ('playback', 'setup-failure', 'unverified')))
                 self.assertEqual(window.show.call_count, 1)
+
+    def test_context_entry_requires_movies_gate_and_preserves_write_handoff(self):
+        modules = dict(xbmc=Mock(), xbmcaddon=Mock(), xbmcvfs=Mock(), xbmcgui=Mock())
+        with patch.dict(sys.modules, modules):
+            entry = runpy.run_path(str(ROOT / 'add_to_tessera.py'))
+        action = entry['_add_context']
+        for ready, kind in ((False, 'movie'), (True, 'tvshow'), (True, 'movie')):
+            with self.subTest(ready=ready, kind=kind):
+                visibility = Mock(return_value=ready)
+                kodi = Mock(getCondVisibility=visibility, Monitor=lambda: Mock(abortRequested=lambda: False))
+                gui = Mock(getCurrentWindowId=lambda: 10025)
+                dialog = Mock()
+                source = Mock(INVALID='Invalid selection', from_listitem=Mock(return_value=(kind, {})))
+                add = Mock(AddError=entry['adding'].AddError)
+                scope = ['profile', 'skin']
+
+                def save(store, dialog, interrupted, choose, members, **kwargs):
+                    self.assertFalse(interrupted())
+                    visibility.return_value = False
+                    self.assertTrue(interrupted())
+                    visibility.return_value = True
+                    scope[0] = 'another profile'
+                    self.assertTrue(interrupted())
+                    scope[0] = 'profile'
+                    scope[1] = 'another skin'
+                    self.assertTrue(interrupted())
+                    return True
+
+                add.run_add.side_effect = save
+                with patch.dict(action.__globals__, xbmc=kodi, xbmcgui=gui, adding=add,
+                                context_source=source, environment=lambda: tuple(scope), CanvasStore=Mock(),
+                                xbmcvfs=Mock(translatePath=lambda _: '/local/profile')):
+                    action(dialog)
+                visibility.assert_any_call(MOVIES_CONTEXT_VISIBLE)
+                self.assertEqual(source.from_listitem.call_count, int(ready))
+                self.assertEqual(add.run_add.call_count, int(ready and kind == 'movie'))
+                self.assertEqual(dialog.ok.call_count, int(not ready or kind != 'movie'))
+                self.assertEqual(dialog.notification.call_count, int(ready and kind == 'movie'))
 
     def test_native_context_does_not_trust_addon_rows(self):
         with patch.dict(sys.modules, dict(xbmc=Mock(), xbmcgui=Mock())):
