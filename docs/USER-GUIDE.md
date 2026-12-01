@@ -2,21 +2,21 @@
 
 ## Install and open
 
-ALPHA 0.1.9 targets **Kodi 21 Omega**. Automatic startup and alternative Home are excluded.
+**0.1.9 ALPHA** is the current public release for **Kodi 21 Omega**. The standalone add-on works with your selected skin. Automatic startup and alternative Home redirection are outside this ALPHA.
 
 To install through the repository, use these steps.
 
 1. Follow the [kcook-lab-repo setup instructions](https://github.com/kcook98765/kcook-lab-repo#repository-installation).
 2. In Kodi, choose **Install from repository → kcook-lab-repo → Program add-ons → Tessera Home**. Check the entry for version **0.1.9**.
-3. Open **Add-ons → Program add-ons → Tessera Home**. **Add-on information** identifies the add-on as `script.tessera.home`.
+3. Open **Add-ons → Program add-ons → Tessera Home** (`script.tessera.home`). Kodi also displays Tessera Skin Companion (`script.tessera.layout`, 0.8.7) under the name **Tessera Home**.
 
 For a manual ZIP install, use these steps.
 
-1. Download an available Tessera Home install ZIP from the project's [GitHub Releases](https://github.com/kcook98765/script.tessera.home/releases). The filename starts with `script.tessera.home-`. Compare its SHA-256 with the checksum attached to the same release.
+1. Download [`script.tessera.home-0.1.9.zip`](https://github.com/kcook98765/script.tessera.home/releases/download/v0.1.9-alpha/script.tessera.home-0.1.9.zip) and compare its SHA-256 with the checksum on the [0.1.9 ALPHA release](https://github.com/kcook98765/script.tessera.home/releases/tag/v0.1.9-alpha). Use the attached install ZIP.
 2. In Kodi, open **Add-ons → Install from zip file** and select the ZIP. Kodi may ask you to enable **Unknown sources**. You can turn it off again after installation.
 3. Open Tessera Home from **Program add-ons**.
 
-Choose **Add to favourites** on the program entry to launch from Kodi Favourites. A compatible skin can use a user-configured program shortcut or the custom command `RunScript(script.tessera.home)`.
+Choose **Add to favourites** on the program entry to launch from Kodi Favourites. A compatible skin can use a user-configured Program Add-ons shortcut. [Tested Confluence shortcut](COMPATIBILITY.md#launch-and-return)
 
 ## Arrange the canvas
 
@@ -28,7 +28,7 @@ Use the directional buttons to move focus, and press **Left** or **Right** beyon
 - **Canvas** manages pages, backgrounds, presets, page appearance and defaults. A new page can be empty, use a template, or be populated from an eligible Kodi favourite or smart playlist.
 - **Undo** reverses the most recent committed edit in the current edit session. **Reduce motion** turns off optional movement effects.
 
-**Back** cancels a preview, leaves edit mode, and exits from normal browsing. The **Exit** button also returns control to the skin that opened Tessera Home.
+**Back** cancels a preview, leaves edit mode, and exits from normal browsing. **Exit** returns to the Kodi window that opened Tessera Home. From a native library window opened from the canvas, Back can return to that same canvas while Kodi preserves its window history. Reopen Tessera Home if Home or another action replaces that history.
 
 ## Customize appearance
 

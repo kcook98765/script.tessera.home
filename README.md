@@ -2,22 +2,25 @@
 
 Your media, your mosaic.
 
-Tessera Home (`script.tessera.home`) is a standalone full-screen tile canvas for organizing media, artwork and shortcuts while keeping your selected skin. **ALPHA 0.1.9** targets **Kodi 21 Omega**. Stock Estuary on Kodi 21.3 is the primary supported environment.
+Tessera Home (`script.tessera.home`) is a standalone full-screen tile canvas for organizing media, artwork and shortcuts while keeping your selected skin. The current public release, **0.1.9 ALPHA**, targets **Kodi 21 Omega**. Stock Estuary on managed Linux Kodi 21.3 is the primary tested environment. Confluence 5.0.9 was tested on the same runtime using a configured program shortcut, native Movies, playback and return.
+
+Tessera Home runs independently of Tessera Skin and Tessera Skin Companion. Kodi Lab, Kodi Agent Toolkit, OpenCode and AI services are optional development tools. For a full skin that replaces Kodi Home, see [Tessera Skin (`skin.tessera`)](https://github.com/kcook98765/skin.tessera). The standalone canvas is the focus for future Tessera development. Choose the product that fits how you want to use Kodi.
 
 ![Tessera Home canvas with movies, TV, music and shortcuts](resources/screenshots/01-home-canvas.png)
 
 ## Install
 
-Follow the **kcook-lab-repo** installation instructions. In Kodi, choose **Install from repository → kcook-lab-repo → Program add-ons → Tessera Home**. Check **Add-on information** for version **0.1.9** and add-on ID `script.tessera.home`. [Repository setup](https://github.com/kcook98765/kcook-lab-repo#repository-installation)
+1. Follow the [kcook-lab-repo installation guide](https://github.com/kcook98765/kcook-lab-repo#repository-installation).
+2. Choose **Install from repository → kcook-lab-repo → Program add-ons → Tessera Home** and select version **0.1.9** (`script.tessera.home`). Kodi also labels the skin companion **Tessera Home**. Its ID is `script.tessera.layout` and its current version is 0.8.7.
 
-For a manual install, use an available install ZIP from [GitHub Releases](https://github.com/kcook98765/script.tessera.home/releases), compare its SHA-256 with the release checksum, then use **Add-ons → Install from zip file**. See the [user guide](docs/USER-GUIDE.md) for details.
+For a manual install, download the [0.1.9 install ZIP](https://github.com/kcook98765/script.tessera.home/releases/download/v0.1.9-alpha/script.tessera.home-0.1.9.zip), compare its SHA-256 with the checksum on the [0.1.9 ALPHA release](https://github.com/kcook98765/script.tessera.home/releases/tag/v0.1.9-alpha), then use **Add-ons → Install from zip file**. See the [user guide](docs/USER-GUIDE.md#install-and-open) for details.
 
 ## Open and use the canvas
 
-- Open **Add-ons → Program add-ons → Tessera Home**. You can also add the program entry to Kodi Favourites. A compatible skin can launch it through a configured program shortcut or `RunScript(script.tessera.home)`. Automatic startup and alternative Home are excluded from this ALPHA.
+- Open **Add-ons → Program add-ons → Tessera Home**. You can also add the program entry to Kodi Favourites. Skins that offer user-configured Program Add-ons shortcuts can open it from their menus. See the [tested Confluence shortcut](docs/COMPATIBILITY.md#launch-and-return). Automatic startup and alternative Home redirection are outside this ALPHA.
 - Use arrows to navigate, Select to open a tile, and Left or Right beyond the last tile to change pages. Press Up from the top row for **Edit Home**. Pick up a tile with Select, move it with the arrows, then Select to place it or Back to cancel. The edit toolbar contains **Resize**, **Tile**, **Canvas**, **Undo** and the motion setting.
 - Select an appearance option to stage it on the canvas. Select again to save, or Back to cancel. Back leaves editing before it exits the canvas. **Exit** in the browse toolbar returns to the Kodi window that opened Tessera Home.
-- Movies, TV shows, Music and Settings open Kodi's own windows. Tessera Home stays underneath while Kodi preserves that history, so native Back can return to the same canvas. The same applies to fullscreen playback reached from the canvas. If Kodi rewrites its history or you go Home, reopen Tessera Home explicitly. Other destination shortcuts retain the close-first handoff. Modal choices inside the canvas do not require a relaunch.
+- Movies, TV shows, Music and Settings open Kodi's own windows. Tessera Home stays underneath while Kodi preserves that history, so native Back can return to the same canvas. The same applies to fullscreen playback reached from the canvas. If Kodi rewrites its history or you go Home, reopen Tessera Home explicitly. Other destination shortcuts close the canvas before opening the target. Modal choices inside the canvas do not require a relaunch.
 
 See the [user guide](docs/USER-GUIDE.md) for installation, editing and recovery. [Operating modes](docs/MODES.md) · [Tested compatibility](docs/COMPATIBILITY.md)
 

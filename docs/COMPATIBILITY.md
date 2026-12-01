@@ -1,15 +1,17 @@
 # Kodi compatibility
 
-Tessera Home ALPHA 0.1.9 targets **Kodi 21 Omega**. Tests use managed Kodi 21.3 on Linux with a synthetic offline library. Kodi’s active skin provides native windows, modal dialogs and fonts. Tessera Home supplies its own canvas and artwork.
+The published Tessera Home 0.1.9 ALPHA (`script.tessera.home`) targets **Kodi 21 Omega**. Tests use managed Kodi 21.3 on Linux with a synthetic offline library. Kodi’s active skin provides native windows, modal dialogs and fonts. Tessera Home supplies its own canvas and artwork.
 
 | Skin | Standalone canvas | Native library and return | Add to Tessera | Automatic startup | Alternative Home |
 | --- | --- | --- | --- | --- | --- |
 | Estuary, bundled with Kodi 21.3 | Clean installation, Program add-ons, Favourites, repeated launch and exit, upgrade from 0.1.7 and two-profile persistence | Native Movies, TV and Music windows and Back to the same canvas. Movie playback and Stop returned to the canvas. | Movie context additions during a live Movies visit | Excluded | Excluded |
 | Confluence 5.0.9 | User-configured program shortcut below Home’s Add-ons menu, canvas interaction and Exit | Native Movies, movie playback and Stop, and Back to the same canvas | Context saves remain outside the qualified Confluence scope | Excluded | Excluded |
 
-In Confluence Skin Settings, assign Tessera Home to a **Program Add-ons** shortcut. On Confluence Home, highlight **Add-ons**, press **Down** twice and select its icon. The stock Movies first-use control and the 0.1.9 shortcut, playback and return test ran without the earlier Confluence exit. The original cause remains open. [Confluence investigation](https://github.com/kcook98765/script.tessera.home/issues/6)
+## Launch and return
 
-The test scope covers these two skins on managed Linux. Other skins, other platforms and physical remotes are outside that scope.
+Use **Add-ons → Program add-ons → Tessera Home** or add the program entry to Kodi Favourites. In Confluence Skin Settings, assign Tessera Home to a **Program Add-ons** shortcut. On Confluence Home, highlight **Add-ons**, press **Down** twice and select its icon. The stock Movies first-use control and the 0.1.9 shortcut, playback and return test ran without the earlier Confluence exit. The original cause remains open. [Confluence investigation](https://github.com/kcook98765/script.tessera.home/issues/6)
+
+The test scope covers these two skins on managed Linux. The public repository install and layout-preserving upgrade from 0.1.7 were verified on Estuary. [0.1.9 release and native verification](https://github.com/kcook98765/script.tessera.home/issues/11#issuecomment-7304060234) Other skins, other platforms and physical remotes are outside that scope.
 
 ## Library actions
 
@@ -22,7 +24,7 @@ Open Movies from Tessera Home before opening the native context menu. The extens
 | Artist, album and song | Select from the canvas | Artist verified in the Estuary canvas. Native context excluded. |
 | Actor | Select an actor in the canvas | Verified in the Estuary canvas |
 | Movie set and music video | Select from the canvas where available | Native context excluded in this ALPHA |
-| Favourite | Choose it from **Edit Home → Tile → Add content tile**, or create a page from eligible favourites | Static source checks |
+| Favourite | Choose a favourite or Favourites collection from **Edit Home → Tile → Add content tile**, or create a page from eligible favourites | Static source checks |
 | Movie smart playlist | Select a compatible local `.xsp` in Tessera Home. Use the native **Playlists** shortcut for ordinary video playlists. | Compatible movie smart playlist verified in the Estuary canvas |
 | Plug-in row | Use the in-canvas picker for configured video add-on shortcuts | Static source checks |
 
