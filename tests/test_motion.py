@@ -105,6 +105,19 @@ class MotionTests(unittest.TestCase):
             else:
                 self.ui.handle('direction', action)
 
+    def test_native_focus_is_reconciled_once_after_a_direction(self):
+        ui = self.start()
+        self.remote('up')
+        expected = self.window.getFocusId()
+        self.window.setFocusId(r.REDUCE)
+        ui.tick(0.05)
+        self.assertEqual(self.window.getFocusId(), r.REDUCE)
+        ui.tick(0.08)
+        self.assertEqual(self.window.getFocusId(), expected)
+        self.window.setFocusId(r.REDUCE)
+        ui.tick(0.12)
+        self.assertEqual(self.window.getFocusId(), r.REDUCE)
+
     def toolbar(self, button, *answers):
         # Reach a real XML toolbar control entirely by directional input.
         for _ in range(5):

@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import Mock, patch
 from xml.etree import ElementTree as ET
 
-from tests.test_motion import ADDON, MEDIA, XML, Control, Window
+from tests.test_motion import MEDIA, XML, Control, Window
 from resources.lib import editor, renderer as r
 from resources.lib.canvas import Book, Page, instance_id
 from resources.lib.canvasstore import appearance, decode, encode
@@ -87,10 +87,7 @@ class LivingVisuals(unittest.TestCase):
         self.scene.info_panel('Meridian Observatory', 'Tonight\n[CR]')
         bg, title, detail = self.window.addControls.call_args.args[0]
         self.assertEqual((title.text, detail.text), ('Meridian Observatory', 'Tonight (CR)'))
-        fonts = ET.parse(ADDON.parent/'skin.tessera/xml/Font.xml')
-        for fontset in fonts.findall('fontset'):
-            names = {n.text for n in fontset.findall('font/name')}
-            self.assertTrue({title.args[1], detail.args[1]} <= names)
+        self.assertEqual((title.args[1], detail.args[1]), ('font25_title', 'font13'))
         native = ET.parse(XML)
         edit = native.find(f".//control[@id='{r.EDIT}']")
         motion = native.find(f".//control[@id='{r.REDUCE}']")

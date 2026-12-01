@@ -87,6 +87,7 @@ class Launcher:
         self.widgets, self.views, self.view_refs = {}, {}, {}
         self.living = {}
         self.owns_window = lambda: True
+        self.focus_retry_at = float('inf')
         self.deadlines = {}
         self.next_poll = float('inf')
         self.info_due = float('inf')
@@ -185,6 +186,10 @@ class Launcher:
         scene = self.scene
         if scene is None:
             return
+        if now >= self.focus_retry_at:
+            self.focus_retry_at = float('inf')
+            if self.owns_window() and self.window.getFocusId() != self.native_focus:
+                self.window.setFocusId(self.native_focus)
         refresh_pack = now >= self.pack_due
         if refresh_pack:
             scene.invalidate_packs()
@@ -288,6 +293,8 @@ class Launcher:
         if dest != self.native_focus:
             self.window.setFocusId(dest)
             self.native_focus = dest
+            # Kodi can apply the original direction to native focus after the callback.
+            self.focus_retry_at = now + 0.075
 
     def direction(self, direction):
         grid = self.grid
