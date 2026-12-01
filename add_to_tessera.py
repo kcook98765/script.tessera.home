@@ -1,5 +1,6 @@
 """Native context entry: use Kodi's copy of the selected list item."""
 
+from contextlib import ExitStack
 from pathlib import Path
 import sys
 
@@ -10,7 +11,8 @@ import xbmcvfs
 
 from resources.lib import adding, canvas_content, context_source, visual_selector
 from resources.lib.canvasstore import CanvasStore
-from resources.lib.identity import ADDON_ID, BUSY, HOME_WINDOW
+from resources.lib.identity import ADDON_ID, environment
+from resources.lib.lifecycle import try_lease
 
 TITLE = 'Add to Tessera Home'
 
@@ -35,12 +37,18 @@ def _choose_subject(dialog, source, item):
 
 def add_context():
     dialog = xbmcgui.Dialog()
-    home = xbmcgui.Window(HOME_WINDOW)
-    if home.getProperty(BUSY):
-        dialog.ok(TITLE, 'Close Tessera Home or finish the current add operation first.')
-        return
-    home.setProperty(BUSY, 'context')
+    with ExitStack() as foreground:
+        if not try_lease(foreground, Path(xbmcvfs.translatePath('special://temp/')), 'ui'):
+            dialog.notification(TITLE, 'Finish the current Tessera Home operation first.')
+            return
+        _add_context(dialog)
+
+
+def _add_context(dialog):
     try:
+        origin = xbmcgui.getCurrentWindowId()
+        scope = environment()
+        monitor = xbmc.Monitor()
         folder = xbmc.getInfoLabel('Container.FolderPath')
         window = 'music' if folder.lower().startswith('musicdb://') else 'videos'
         if not xbmc.getCondVisibility(f'Window.IsActive({window})'):
@@ -55,7 +63,11 @@ def add_context():
             return visual_selector.select_options(dialog, title, labels, previews, selected,
                                                   list_item=xbmcgui.ListItem)
 
-        saved = adding.run_add(CanvasStore(profile), dialog, lambda: home.getProperty(BUSY) != 'context',
+        def interrupted():
+            return (monitor.abortRequested() or xbmcgui.getCurrentWindowId() != origin
+                    or environment() != scope)
+
+        saved = adding.run_add(CanvasStore(profile), dialog, interrupted,
                                lambda: _choose_subject(dialog, source, item), canvas_content.page_members,
                                visual_choose=visual_choose, artwork=canvas_content.preview_art)
         if saved:
@@ -64,8 +76,6 @@ def add_context():
         dialog.ok(TITLE, str(error))
     except (AttributeError, TypeError, RuntimeError, ValueError, OSError, RecursionError):
         dialog.ok(TITLE, 'Could not verify the selection or save this canvas. Try again from the library.')
-    finally:
-        home.clearProperty(BUSY)
 
 
 if __name__ == '__main__':

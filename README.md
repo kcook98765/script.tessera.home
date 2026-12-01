@@ -9,7 +9,9 @@ Tessera Home (`script.tessera.home`) is an independent program add-on: a full-sc
 - Open **Add-ons → Program add-ons → Tessera Home**. You can add that program entry to Kodi Favourites where your skin offers the standard action. A customizable skin menu can use `RunScript(script.tessera.home)` as its action. No service, auto-start or keymap changes are installed.
 - Use arrows to navigate, Select to open a tile, and Left or Right beyond the last tile to change pages. Press Up from the top row for **Edit Home**. Pick up a tile with Select, move it with the arrows, then Select to place it or Back to cancel. The edit toolbar contains **Resize**, **Tile**, **Canvas**, **Undo** and the motion setting.
 - Select an appearance option to stage it on the canvas. Select again to save, or Back to cancel. Back leaves editing before it exits the canvas. **Exit** in the browse toolbar returns to the Kodi window that opened Tessera Home.
-- A native destination tile (for example Movies or Settings) leaves the canvas and opens Kodi's own window. Back in that destination follows Kodi's history; launch Tessera Home again to resume the canvas. Modal choices inside the canvas return to it without relaunching.
+- Movies, TV shows, Music and Settings open Kodi's own windows. Tessera Home stays underneath while Kodi preserves that history, so native Back can return to the same canvas. The same applies to fullscreen playback reached from the canvas. If Kodi rewrites its history or you go Home, reopen Tessera Home explicitly. Other destination shortcuts retain the close-first handoff. Modal choices inside the canvas do not require a relaunch.
+
+See the [user guide](docs/USER-GUIDE.md) for installation, editing and recovery.
 
 ## Add content
 

@@ -245,6 +245,10 @@ class CanvasStore:
             raise OSError('No local profile path.')
         return book, self._revision
 
+    @property
+    def revision(self):
+        return self._revision
+
     def save_if_unchanged(self, book, revision):
         self._save(book, revision)
 

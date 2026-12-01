@@ -1,5 +1,7 @@
 """A self-contained preview picker. Kodi owns the list navigation and modal Back."""
 
+from typing import cast
+
 import xbmcaddon
 import xbmcgui
 import xbmcvfs
@@ -16,13 +18,17 @@ class PreviewPicker(xbmcgui.WindowXMLDialog):
     selection: int
 
     def onInit(self):
-        self.clearList()
-        self.addItems(self.entries)
-        self.setCurrentListPosition(max(0, self.preselect))
+        # A WindowXMLDialog does not initialize the media window's current view.
+        rows = cast(xbmcgui.ControlList, self.getControl(LIST))
+        rows.reset()
+        rows.addItems(self.entries)
+        rows.selectItem(max(0, self.preselect))
+        self.setFocusId(LIST)
 
     def onClick(self, controlId):
         if controlId == LIST:
-            self.selection = self.getCurrentListPosition()
+            rows = cast(xbmcgui.ControlList, self.getControl(LIST))
+            self.selection = rows.getSelectedPosition()
             self.close()
 
     def onAction(self, action):

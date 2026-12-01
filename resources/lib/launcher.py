@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import deque
+from contextlib import ExitStack
 from hashlib import sha256
 from pathlib import Path
 from time import monotonic
@@ -17,8 +18,9 @@ from . import (adding, canvas_content, kodi_content, living, local_sources, migr
                migration_ui, playlist_source, resource_art, styles, visual_selector)
 from .canvasstore import CanvasStore
 from .editor import Launcher
-from .identity import ADDON_ID, BUSY, HOME_WINDOW, PREFIX
+from .identity import ADDON_ID, HOME_WINDOW, PREFIX, environment
 from .layout import BY_KEY
+from .lifecycle import STACK_TARGETS, ends_visit, try_lease
 from .resource_paths import ICON_PREFIX
 
 XML = 'ScriptTesseraHomeCanvas.xml'
@@ -28,26 +30,24 @@ REQUEST = kodi_content.request
 
 
 def launch():
-    home = xbmcgui.Window(HOME_WINDOW)
-    if home.getProperty(BUSY):
-        return
-    home.setProperty(BUSY, 'launcher')
     try:
-        addon = xbmcaddon.Addon(ADDON_ID)
-        profile_path = Path(xbmcvfs.translatePath(addon.getAddonInfo('profile')))
-        root = Path(xbmcvfs.translatePath(addon.getAddonInfo('path')))
-        if not root.is_absolute() or not profile_path.is_absolute():
-            xbmcgui.Dialog().ok('Tessera Home', 'Tessera Home needs a local installation and Kodi profile.')
-            return
-        caller = xbmcgui.getCurrentWindowId()
-        target = run_window(str(root), CanvasStore(profile_path))
-        if target in BY_KEY and xbmcgui.getCurrentWindowId() == caller:
-            # Keep Kodi's native caller in history; do not reopen or focus it.
-            xbmc.executebuiltin(BY_KEY[target].action, True)
+        with ExitStack() as lifetime, ExitStack() as foreground:
+            temp = Path(xbmcvfs.translatePath('special://temp/'))
+            if not try_lease(lifetime, temp, 'launch') or not try_lease(foreground, temp, 'ui'):
+                return
+            scope = environment()
+            addon = xbmcaddon.Addon(ADDON_ID)
+            profile_path = Path(xbmcvfs.translatePath(addon.getAddonInfo('profile')))
+            root = Path(xbmcvfs.translatePath(addon.getAddonInfo('path')))
+            if not root.is_absolute() or not profile_path.is_absolute():
+                xbmcgui.Dialog().ok('Tessera Home', 'Tessera Home needs a local installation and Kodi profile.')
+                return
+            caller = xbmcgui.getCurrentWindowId()
+            target = run_window(str(root), CanvasStore(profile_path), caller, scope, temp, foreground)
+            if target in BY_KEY and xbmcgui.getCurrentWindowId() == caller and environment() == scope:
+                xbmc.executebuiltin(BY_KEY[target].action, True)
     except (OSError, RuntimeError):
         xbmcgui.Dialog().ok('Tessera Home', 'Could not open the canvas. Close other dialogs and try again.')
-    finally:
-        home.clearProperty(BUSY)
 
 
 def profile():
@@ -278,9 +278,10 @@ class Services:
 class TesseraWindow(xbmcgui.WindowXML):
     events: deque[tuple[str, str | int | None]]
     clicked = 0
+    init_pending = False
 
     def onInit(self):
-        self.events.append(('init', None))
+        self.init_pending = True
 
     def onClick(self, controlId):
         # Omega dispatches native button click *before* onAction. Keep the hit
@@ -300,32 +301,89 @@ class TesseraWindow(xbmcgui.WindowXML):
         self.clicked = 0
 
 
-def run_window(addon_path, store):
+def has_marker(window_id, prop, marker):
+    if window_id <= HOME_WINDOW:
+        return False  # Window(-1) would create a new Python window.
+    try:
+        return xbmcgui.Window(window_id).getProperty(prop) == marker
+    except RuntimeError:
+        return False
+
+
+def run_window(addon_path, store, caller, scope, temp, foreground):
     monitor = xbmc.Monitor()
     window = TesseraWindow(XML, addon_path, 'Default', '1080i')
     window.events = deque()
     media = Path(addon_path) / 'resources' / 'skins' / 'Default' / 'media'
     ui = Launcher(window, store, media, Services())
-    home = xbmcgui.Window(HOME_WINDOW)
     session_property = PREFIX + 'Session.' + sha256(str(store.path).encode()).hexdigest()[:24]
-    ui.restore_session(home.getProperty(session_property))
+    ui.restore_session(xbmcgui.Window(HOME_WINDOW).getProperty(session_property))
     marker = uuid4().hex
     marker_property = PREFIX + 'Window'
     window.setProperty(marker_property, marker)
     window.show()
     active = xbmcgui.getCurrentWindowId()
-    if xbmcgui.Window(active).getProperty(marker_property) != marker:
+    if not has_marker(active, marker_property, marker):
         return None
     ui.owns_window = lambda: xbmcgui.getCurrentWindowId() == active
+    parked = False
+    native_visit = False
     try:
         deadline = monotonic() + 8
+        next_check = 0.0
         while not ui.done and not monitor.abortRequested():
-            if xbmcgui.getCurrentWindowId() != active:
-                return None
+            now = monotonic()
+            current = xbmcgui.getCurrentWindowId()
+            if parked or current != active or window.init_pending or window.events or now >= next_check:
+                if environment() != scope or not has_marker(active, marker_property, marker):
+                    return None
+                next_check = now + 0.25
+            if current != active:
+                if ends_visit(current, caller):
+                    return None
+                if not parked:
+                    playback = (not ui.editing and not ui.grid.pending and
+                                xbmc.getCondVisibility('Window.IsActive(fullscreenvideo) | Window.IsActive(visualisation)'))
+                    if not native_visit and not playback:
+                        return None
+                    parked = True
+                    foreground.close()
+                # No renderer, input, or data polling during the native visit.
+                deadline = now + 8
+                monitor.waitForAbort(0.25)
+                continue
+            native_visit = False
+            if parked:
+                if not window.init_pending and now >= deadline:
+                    return None
+                if not window.init_pending or not try_lease(foreground, temp, 'ui'):
+                    monitor.waitForAbort(0.05)
+                    continue
+                parked = False
+                ui.reload_after_visit()
+            if window.init_pending:
+                # Drop queued input from the previous activation, not the return signal.
+                window.init_pending = False
+                window.clicked = 0
+                window.events.clear()
+                ui.handle('init')
             for _ in range(len(window.events)):
+                if not ui.owns_window() or window.init_pending:
+                    break
                 ui.handle(*window.events.popleft())
+                if ui.target in STACK_TARGETS:
+                    target, ui.target = ui.target, None
+                    if ui.owns_window():
+                        xbmc.executebuiltin(BY_KEY[target].action, True)
+                        native_visit = True
+                    window.events.clear()
+                    break
+                if ui.target:
+                    ui.done = True  # Other shortcuts keep the close-first fallback.
                 if ui.done:
                     break
+            if not ui.owns_window() or window.init_pending:
+                continue
             if ui.scene is None and monotonic() >= deadline:
                 xbmc.log('[Tessera] Launcher did not initialise', xbmc.LOGWARNING)
                 break
@@ -338,12 +396,16 @@ def run_window(addon_path, store):
                 else:
                     monitor.waitForAbort(0.025)
     finally:
-        home.setProperty(session_property, ui.session())
-        if xbmcgui.getCurrentWindowId() == active:
-            window.close()
-        else:
-            ui.target = None
-        ui.discard_artwork()
+        try:
+            if not monitor.abortRequested() and environment() == scope:
+                xbmcgui.Window(HOME_WINDOW).setProperty(session_property, ui.session())
+            if not monitor.abortRequested() and has_marker(active, marker_property, marker) and ui.owns_window():
+                window.close()
+            else:
+                ui.target = None
+        finally:
+            ui.discard_artwork()
+            ui.scene = None
 
     deadline = monotonic() + 5
     while xbmcgui.getCurrentWindowId() == active:

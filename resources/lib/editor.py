@@ -182,6 +182,22 @@ class Launcher:
         self.next_poll = min(self.deadlines.values(), default=float('inf'))
         return changed
 
+    def reload_after_visit(self):
+        revision = self.store.revision
+        book, self.notice = self.store.load()
+        if self.store.revision != revision:
+            session = self.session()
+            # Old undo entries could overwrite the additions made while away.
+            self.grid = Canvas(book)
+            self.key = book.page.focus
+            self.restore_session(session)
+        self.widgets.clear()
+        self.views.clear()
+        self.view_refs.clear()
+        self.living.clear()
+        self.deadlines.clear()
+        self.background_due = 0.0
+
     def tick(self, now):
         scene = self.scene
         if scene is None:
@@ -1079,12 +1095,15 @@ class Launcher:
         else:
             self.notice = self.services.unavailable(self.key)
             if not self.notice:
-                self.target, self.done = self.key, True
+                self.target = self.key
 
     def handle(self, event, value=None):
         if event == 'init':
             self.scene = TileScene(self.window, self.media, self.services.available, self.resolve_artwork)
             self.native_focus = None
+            self.info_identity = None
+            self.info_due = float('inf')
+            self.scene.info_panel()
             self.refresh(force=True)
         elif self.scene is None:
             return
@@ -1117,7 +1136,5 @@ class Launcher:
                     self.toggle_edit()
                 else:
                     self.done = True
-        if not self.owns_window():
-            self.target, self.done = None, True
-        elif not self.done:
+        if not self.done and not self.target and self.owns_window():
             self.draw()
