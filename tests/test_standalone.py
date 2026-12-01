@@ -26,13 +26,18 @@ class StandaloneBoundaries(TestCase):
     def test_manifest_and_skin_independent_context(self):
         manifest = ET.parse(ROOT / 'addon.xml').getroot()
         self.assertEqual(manifest.get('id'), ADDON_ID)
+        self.assertEqual(manifest.get('name'), 'Tessera Hub')
         self.assertEqual([n.get('addon') for n in manifest.findall('requires/import')], ['xbmc.python'])
         self.assertEqual({n.get('point') for n in manifest.findall('extension')},
                          {'xbmc.python.script', 'kodi.context.item', 'xbmc.addon.metadata'})
         context = manifest.findall("extension[@point='kodi.context.item']/menu/item")
-        self.assertEqual([n.findtext('label') for n in context], ['Add to Tessera', 'Add to Tessera Home (standalone)'])
-        self.assertNotEqual(context[0].get('library'), context[1].get('library'))
+        self.assertEqual([n.findtext('label') for n in context], ['Add to Tessera Hub', 'Add to Tessera Hub'])
+        self.assertEqual([n.get('library') for n in context], ['add_to_tessera.py', 'add_to_standalone.py'])
         generic, paired = [n.findtext('visible', '') for n in context]
+        paired_scope = ('[String.IsEqual(Control.GetLabel(9846),skin.tessera) + '
+                        'System.AddonIsEnabled(script.tessera.layout) + '
+                        '!System.AddonIsEnabled(script.mosaic.layout)]')
+        self.assertEqual(paired, paired_scope + ' + ' + MOVIES_CONTEXT_VISIBLE)
         self.assertEqual(generic, '!' + paired)
 
     def test_native_context_visibility_fails_closed_for_both_labels(self):
@@ -326,6 +331,13 @@ class StandaloneBoundaries(TestCase):
         for node in xml.iter():
             if node.tag.startswith('texture') and node.text and not node.text.startswith('$INFO'):
                 self.assertTrue((SKIN / 'media' / node.text).is_file(), node.text)
+
+    def test_canvas_wordmark_stays_left_of_page_title(self):
+        xml = ET.parse(SKIN / '1080i' / 'ScriptTesseraHomeCanvas.xml')
+        wordmark, = xml.findall("controls/control[label='TESSERA HUB']")
+        title, = xml.findall("controls/control[label='$INFO[Window.Property(Tessera.PageName)]']")
+        self.assertLessEqual(int(wordmark.findtext('left')) + int(wordmark.findtext('width')),
+                             int(title.findtext('left')))
 
     def test_visual_picker_uses_kodi_selection_and_preserves_cancellation(self):
         factory, dialog = Mock(), Mock()

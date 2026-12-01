@@ -14,7 +14,7 @@ from resources.lib.canvasstore import CanvasStore
 from resources.lib.identity import ADDON_ID, MOVIES_CONTEXT_VISIBLE, environment
 from resources.lib.lifecycle import try_lease
 
-TITLE = 'Add to Tessera Home'
+TITLE = 'Add to Tessera Hub'
 
 
 def _choose_subject(dialog, source, item):
@@ -39,7 +39,7 @@ def add_context():
     dialog = xbmcgui.Dialog()
     with ExitStack() as foreground:
         if not try_lease(foreground, Path(xbmcvfs.translatePath('special://temp/')), 'ui'):
-            dialog.notification(TITLE, 'Finish the current Tessera Home operation first.')
+            dialog.notification(TITLE, 'Finish the current Tessera Hub operation first.')
             return
         _add_context(dialog)
 
@@ -58,7 +58,7 @@ def _add_context(dialog):
             raise adding.AddError(context_source.INVALID)
         profile = Path(xbmcvfs.translatePath(xbmcaddon.Addon(ADDON_ID).getAddonInfo('profile')))
         if not profile.is_absolute():
-            raise adding.AddError('Tessera Home needs a local Kodi profile.')
+            raise adding.AddError('Tessera Hub needs a local Kodi profile.')
 
         def visual_choose(title, labels, previews, selected):
             return visual_selector.select_options(dialog, title, labels, previews, selected,
@@ -72,7 +72,7 @@ def _add_context(dialog):
                                lambda: _choose_subject(dialog, source, item), canvas_content.page_members,
                                visual_choose=visual_choose, artwork=canvas_content.preview_art)
         if saved:
-            dialog.notification('Tessera Home', 'Added to the standalone canvas.')
+            dialog.notification('Tessera Hub', 'Added to the standalone canvas.')
     except adding.AddError as error:
         dialog.ok(TITLE, str(error))
     except (AttributeError, TypeError, RuntimeError, ValueError, OSError, RecursionError):

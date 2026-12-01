@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Tessera Home and build a deterministic Kodi ZIP."""
+"""Validate Tessera Hub and build a deterministic Kodi ZIP."""
 
 import argparse
 import re

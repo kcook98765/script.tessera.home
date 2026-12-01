@@ -1,4 +1,4 @@
-"""Named factory layouts for Tessera's home editor."""
+"""Named factory layouts for the Tessera Hub editor."""
 
 from .grid import DEFAULT_STATE, GridState, Tile
 
@@ -16,4 +16,4 @@ MINIMAL = GridState((
     Tile("favourites", 3, 1), Tile("settings", 2, 2),
 ))
 
-PRESETS = (("Tessera", FACTORY), ("Traditional", DEFAULT_STATE), ("Minimal", MINIMAL))
+PRESETS = (("Tessera Hub", FACTORY), ("Traditional", DEFAULT_STATE), ("Minimal", MINIMAL))

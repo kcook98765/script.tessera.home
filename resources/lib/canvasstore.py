@@ -272,7 +272,7 @@ class CanvasStore:
             current = tuple(existing(path) if path is not None else None for path in self._paths)
             previous, backup, *legacy = current
             if expected is not None and expected != current:
-                raise OSError('The canvas changed in another window. Reopen Tessera to edit it.')
+                raise OSError('The canvas changed in another window. Reopen Tessera Hub to edit it.')
             if pending is not None:
                 # Canvas publication never references an asset that has not been
                 # published. A later write failure may leave a reusable asset.

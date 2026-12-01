@@ -60,8 +60,8 @@
             <top>44</top>
             <width>190</width>
             <height>54</height>
-            <font>font25_title</font>
-            <label>TESSERA</label>
+            <font>font20_title</font>
+            <label>TESSERA HUB</label>
             <textcolor>FF9DECD9</textcolor>
             <aligny>center</aligny>
             <visible>String.IsEmpty(Window.Property(Tessera.HideBrand))</visible>

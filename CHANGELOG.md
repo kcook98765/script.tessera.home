@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.10 ALPHA
+
+- Rename the standalone Kodi 21 Omega canvas to Tessera Hub without changing its add-on ID, layout data or skin independence.
+- Use **Add to Tessera Hub** for both context routes while retaining the live Movies guard.
+- Refresh the canvas and fanart wordmarks and retire the obsolete bundled gallery.
+
 ## 0.1.9 ALPHA
 
 - Use the canonical archive timestamp for installation through kcook-lab-repo on Kodi 21 Omega.

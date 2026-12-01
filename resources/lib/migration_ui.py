@@ -5,11 +5,11 @@ from . import migration
 
 def import_canvas(store, legacy_profile, dialog):
     if store.path is None:
-        raise migration.MigrationError('Tessera has no local profile directory.')
+        raise migration.MigrationError('Tessera Hub has no local profile directory.')
     target_paths = (store.path, store.backup_path, *store.prior_paths,
                     store.legacy.path, store.legacy.backup_path, store.path.parent / 'settings.xml')
     if any(path is not None and (path.exists() or path.is_symlink()) for path in target_paths):
-        raise migration.MigrationError('A Tessera layout or settings already exist. Import leaves them in place.')
+        raise migration.MigrationError('A Tessera Hub layout or settings already exist. Import leaves them in place.')
     use_backup = False
     try:
         book, details = migration.inspect_legacy(legacy_profile)

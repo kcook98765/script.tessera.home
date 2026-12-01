@@ -227,13 +227,13 @@ class ArtworkStore:
             return
         remaining = MAX_PROFILE_BYTES - len(data)
         if remaining < 0:
-            raise ValueError('This Kodi profile has reached its Tessera artwork storage limit.')
+            raise ValueError('This Kodi profile has reached its Tessera Hub artwork storage limit.')
         with os.scandir(directory) as entries:
             for entry in entries:
                 if valid_id(entry.name) and entry.is_file(follow_symlinks=False):
                     remaining -= entry.stat(follow_symlinks=False).st_size
                     if remaining < 0:
-                        raise ValueError('This Kodi profile has reached its Tessera artwork storage limit.')
+                        raise ValueError('This Kodi profile has reached its Tessera Hub artwork storage limit.')
         # A same-directory hard link publishes only a completed file and never
         # replaces an existing name (including a symlink or a competing save).
         temporary = None

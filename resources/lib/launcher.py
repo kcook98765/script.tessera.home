@@ -41,14 +41,14 @@ def launch():
             profile_path = Path(xbmcvfs.translatePath(addon.getAddonInfo('profile')))
             root = Path(xbmcvfs.translatePath(addon.getAddonInfo('path')))
             if not root.is_absolute() or not profile_path.is_absolute():
-                xbmcgui.Dialog().ok('Tessera Home', 'Tessera Home needs a local installation and Kodi profile.')
+                xbmcgui.Dialog().ok('Tessera Hub', 'Tessera Hub needs a local installation and Kodi profile.')
                 return
             caller = xbmcgui.getCurrentWindowId()
             target = run_window(str(root), CanvasStore(profile_path), caller, scope, temp, foreground)
             if target in BY_KEY and xbmcgui.getCurrentWindowId() == caller and environment() == scope:
                 xbmc.executebuiltin(BY_KEY[target].action, True)
     except (OSError, RuntimeError):
-        xbmcgui.Dialog().ok('Tessera Home', 'Could not open the canvas. Close other dialogs and try again.')
+        xbmcgui.Dialog().ok('Tessera Hub', 'Could not open the canvas. Close other dialogs and try again.')
 
 
 def profile():
@@ -178,7 +178,7 @@ class Services:
         try:
             return migration_ui.import_canvas(store, legacy, dialog)
         except (migration.MigrationError, OSError) as error:
-            message = str(error) if isinstance(error, migration.MigrationError) else 'Could not read the local Tessera profile.'
+            message = str(error) if isinstance(error, migration.MigrationError) else 'Could not read the local Tessera Hub profile.'
             dialog.ok('Import Mosaic layout', message)
             return None
 
@@ -212,7 +212,7 @@ class Services:
         dialog = xbmcgui.Dialog()
         packs = resource_art.packs(ICON_PREFIX) if icons else resource_art.packs()
         if not packs:
-            dialog.ok('Tessera icon packs' if icons else 'Tessera image packs',
+            dialog.ok('Tessera Hub icon packs' if icons else 'Tessera Hub image packs',
                       ('Install a skin icon pack from the Kodi Add-on repository, then return here.' if icons else
                        'Install an image collection from the Kodi Add-on repository, then return here.'))
             return None
