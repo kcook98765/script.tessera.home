@@ -4,13 +4,13 @@ Your media, your mosaic.
 
 Tessera Hub (`script.tessera.home`) is a standalone full-screen tile canvas for organizing media, artwork and shortcuts while keeping your selected skin. **0.1.10 ALPHA** targets **Kodi 21 Omega**.
 
-For a full tiled skin that replaces Kodi Home, choose [Tessera (`skin.tessera`)](https://github.com/kcook98765/skin.tessera). Its required layout engine and editor is Tessera Skin Companion (`script.tessera.layout`). They are a separate [0.8.8 ALPHA pair](https://github.com/kcook98765/kcook-lab-repo/releases/tag/tessera-omega-0.8.8-alpha). Tessera Hub requires neither. Kodi Lab, Kodi Agent Toolkit, OpenCode and AI services are optional development tools. The standalone canvas is the focus for future Tessera development.
+Install Tessera Hub on its own. It opens on demand without replacing Kodi Home or starting automatically. Stock Estuary on Kodi 21.3 is the reference environment; see the [compatibility record](docs/COMPATIBILITY.md) for tested workflows and limits. No development tools or AI service are required to use the add-on.
 
 ## Install
 
 Follow the [kcook-lab-repo installation guide](https://github.com/kcook98765/kcook-lab-repo#repository-installation) and choose **Install from repository → kcook-lab-repo → Program add-ons → Tessera Hub** (`script.tessera.home`). Check for version **0.1.10**.
 
-For a manual install, download the [0.1.10 install ZIP](https://github.com/kcook98765/script.tessera.home/releases/download/v0.1.10-alpha/script.tessera.home-0.1.10.zip), verify its SHA-256 against the [0.1.10 ALPHA release](https://github.com/kcook98765/script.tessera.home/releases/tag/v0.1.10-alpha), and follow the [user guide](docs/USER-GUIDE.md#install-and-open).
+For a manual install, download [`script.tessera.home-0.1.10.zip`](https://github.com/kcook98765/script.tessera.home/releases/download/v0.1.10-alpha/script.tessera.home-0.1.10.zip) and verify its SHA-256 against the checksum on the [0.1.10 ALPHA release page](https://github.com/kcook98765/script.tessera.home/releases/tag/v0.1.10-alpha). See the [user guide](docs/USER-GUIDE.md#install-and-open).
 
 ## Open and use the canvas
 

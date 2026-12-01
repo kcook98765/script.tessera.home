@@ -30,19 +30,17 @@ class StandaloneBoundaries(TestCase):
         self.assertEqual([n.get('addon') for n in manifest.findall('requires/import')], ['xbmc.python'])
         self.assertEqual({n.get('point') for n in manifest.findall('extension')},
                          {'xbmc.python.script', 'kodi.context.item', 'xbmc.addon.metadata'})
-        context = manifest.findall("extension[@point='kodi.context.item']/menu/item")
-        self.assertEqual([n.findtext('label') for n in context], ['Add to Tessera Hub', 'Add to Tessera Hub'])
-        self.assertEqual([n.get('library') for n in context], ['add_to_tessera.py', 'add_to_standalone.py'])
-        generic, paired = [n.findtext('visible', '') for n in context]
-        paired_scope = ('[String.IsEqual(Control.GetLabel(9846),skin.tessera) + '
-                        'System.AddonIsEnabled(script.tessera.layout) + '
-                        '!System.AddonIsEnabled(script.mosaic.layout)]')
-        self.assertEqual(paired, paired_scope + ' + ' + MOVIES_CONTEXT_VISIBLE)
-        self.assertEqual(generic, '!' + paired)
+        extension, = manifest.findall("extension[@point='kodi.context.item']")
+        menu, = extension.findall('menu')
+        self.assertEqual(menu.get('id'), 'kodi.core.main')
+        item, = extension.iter('item')
+        self.assertIn(item, list(menu))
+        self.assertEqual(item.findtext('label'), 'Add to Tessera Hub')
+        self.assertEqual(item.get('library'), 'add_to_tessera.py')
 
-    def test_native_context_visibility_fails_closed_for_both_labels(self):
-        items = ET.parse(ROOT / 'addon.xml').findall("extension[@point='kodi.context.item']/menu/item")
-        # Exact conjunction: neither label may negate or OR around the safety gate.
+    def test_native_context_visibility_requires_live_movies_and_eligible_row(self):
+        item, = ET.parse(ROOT / 'addon.xml').findall("extension[@point='kodi.context.item']/menu/item")
+        # Exact conjunction: neither the manifest nor the handler may bypass the safety gate.
         expected = (f'String.IsEqual(Window(home).Property({MOVIES_CONTEXT_PROPERTY}),true) + '
                     'Window.IsActive(videos) + Container.Content(movies) + '
                     'String.StartsWith(Container.FolderPath,videodb://movies/) + '
@@ -50,10 +48,7 @@ class StandaloneBoundaries(TestCase):
                     'String.IsEqual(ListItem.DBType,movie)')
         self.assertEqual(MOVIES_CONTEXT_VISIBLE, expected)
         self.assertTrue(MOVIES_CONTEXT_PROPERTY.startswith(ADDON_ID + '.'))
-        for item in items:
-            label_scope, gate = item.findtext('visible').split('] + ', 1)
-            self.assertTrue(label_scope.endswith('System.AddonIsEnabled(script.mosaic.layout)'))
-            self.assertEqual(gate, expected)
+        self.assertEqual(item.findtext('visible'), expected)
 
     def test_program_launch_is_explicit(self):
         launch = Mock()

@@ -1,21 +1,23 @@
 # Kodi compatibility
 
-Tessera Hub 0.1.10 ALPHA (`script.tessera.home`) targets **Kodi 21 Omega**. Kodi’s active skin provides native windows, modal dialogs and fonts. Tessera Hub supplies its own canvas and artwork and does not require Tessera or Tessera Skin Companion.
+## 0.1.10 ALPHA scope
 
-## Tessera Home 0.1.9 ALPHA test record
+Tessera Hub (`script.tessera.home`) targets **Kodi 21 Omega**, with stock Estuary on Linux Kodi 21.3 as the reference environment. This ALPHA covers on-demand standalone launch, canvas editing and the guarded movie action during a Movies visit opened from Hub. Automatic startup and replacing Kodi Home are out of scope. Hub supplies its own canvas and artwork; Kodi’s active skin provides native windows, modal dialogs and fonts. Other skin and platform combinations are not covered by the reference scope.
 
-These results are for [Tessera Home 0.1.9 ALPHA](https://github.com/kcook98765/script.tessera.home/releases/tag/v0.1.9-alpha) on managed Kodi 21.3 on Linux with a synthetic offline library. Testing focused on stock Estuary, with additional checks on Confluence 5.0.9. The [0.1.9 install ZIP](https://github.com/kcook98765/script.tessera.home/releases/download/v0.1.9-alpha/script.tessera.home-0.1.9.zip) is the historical build.
+## Historical test record: Tessera Home 0.1.9 ALPHA
+
+These results apply to the earlier [0.1.9 ALPHA release](https://github.com/kcook98765/script.tessera.home/releases/tag/v0.1.9-alpha), not to the exact 0.1.10 package. Testing used managed Linux Kodi 21.3 with a synthetic offline library, primarily on stock Estuary, with additional checks on Confluence 5.0.9.
 
 | Skin | Standalone canvas | Native library and return | Add to Tessera | Automatic startup | Alternative Home |
 | --- | --- | --- | --- | --- | --- |
 | Estuary, bundled with Kodi 21.3 | Clean installation, Program add-ons, Favourites, repeated launch and exit, upgrade from 0.1.7 and two-profile persistence | Native Movies, TV and Music windows and Back to the same canvas. Movie playback and Stop returned to the canvas. | Movie context additions during a live Movies visit | Excluded | Excluded |
 | Confluence 5.0.9 | User-configured program shortcut below Home’s Add-ons menu, canvas interaction and Exit | Native Movies, movie playback and Stop, and Back to the same canvas | Context saves remain outside the qualified Confluence scope | Excluded | Excluded |
 
+The public repository install and layout-preserving upgrade from 0.1.7 were verified on Estuary. [0.1.9 native verification](https://github.com/kcook98765/script.tessera.home/issues/11#issuecomment-7304060234) The Confluence stock Movies first-use control and the 0.1.9 shortcut, playback and return test ran without the earlier exit; its cause remains open. [Confluence investigation](https://github.com/kcook98765/script.tessera.home/issues/6)
+
 ## Launch and return
 
-Use **Add-ons → Program add-ons → Tessera Hub** or add the program entry to Kodi Favourites. In Confluence Skin Settings, assign Tessera Hub to a **Program Add-ons** shortcut. On Confluence Home, highlight **Add-ons**, press **Down** twice and select its icon. The stock Movies first-use control and the 0.1.9 shortcut, playback and return test ran without the earlier Confluence exit. The original cause remains open. [Confluence investigation](https://github.com/kcook98765/script.tessera.home/issues/6)
-
-The test scope covers these two skins on managed Linux. The public repository install and layout-preserving upgrade from 0.1.7 were verified on Estuary. [0.1.9 release and native verification](https://github.com/kcook98765/script.tessera.home/issues/11#issuecomment-7304060234) Other skins, other platforms and physical remotes are outside that scope.
+Use **Add-ons → Program add-ons → Tessera Hub** or add the program entry to Kodi Favourites. In Confluence Skin Settings, assign Tessera Hub to a **Program Add-ons** shortcut. On Confluence Home, highlight **Add-ons**, press **Down** twice and select its icon. Back from a native window can return to the canvas while Kodi preserves its window history; otherwise reopen Hub from your usual shortcut.
 
 ## Library actions
 

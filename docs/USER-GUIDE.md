@@ -2,7 +2,7 @@
 
 ## Install and open
 
-**Tessera Hub 0.1.10 ALPHA** targets **Kodi 21 Omega**. It runs with your selected skin and does not require Tessera Skin Companion. Automatic startup and alternative Home redirection are outside this ALPHA.
+**Tessera Hub 0.1.10 ALPHA** targets **Kodi 21 Omega**. It runs on its own with your selected skin. Automatic startup and alternative Home redirection are outside this ALPHA.
 
 To install through the repository:
 
@@ -12,13 +12,13 @@ To install through the repository:
 
 For a manual ZIP install, use these steps.
 
-1. Download [`script.tessera.home-0.1.10.zip`](https://github.com/kcook98765/script.tessera.home/releases/download/v0.1.10-alpha/script.tessera.home-0.1.10.zip) and compare its SHA-256 with the checksum on the [0.1.10 ALPHA release](https://github.com/kcook98765/script.tessera.home/releases/tag/v0.1.10-alpha). Use the install ZIP, not a source archive.
+1. Download [`script.tessera.home-0.1.10.zip`](https://github.com/kcook98765/script.tessera.home/releases/download/v0.1.10-alpha/script.tessera.home-0.1.10.zip) and compare its SHA-256 with the checksum on the [0.1.10 ALPHA release page](https://github.com/kcook98765/script.tessera.home/releases/tag/v0.1.10-alpha). Use the install ZIP, not a source archive.
 2. In Kodi, open **Add-ons → Install from zip file** and select the ZIP. Kodi may ask you to enable **Unknown sources**. You can turn it off again after installation.
 3. Open **Tessera Hub** from **Program add-ons**.
 
 Choose **Add to favourites** on the program entry to launch from Kodi Favourites. A compatible skin can use a user-configured Program Add-ons shortcut. [Confluence shortcut instructions](COMPATIBILITY.md#launch-and-return)
 
-**Upgrading from Tessera Home:** Existing Kodi Favourites for `script.tessera.home` still launch Tessera Hub. Kodi may keep the saved **Tessera Home** caption. The 0.8.7 companion also used that caption, but its add-on ID is `script.tessera.layout`.
+**Upgrading from the standalone Tessera Home 0.1.9:** Use the same add-on ID, `script.tessera.home`, to keep your existing layout and artwork. Existing Kodi Favourites for that ID still launch Tessera Hub. Kodi may keep the saved **Tessera Home** caption.
 
 ## Arrange the canvas
 

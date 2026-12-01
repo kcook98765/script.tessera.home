@@ -14,8 +14,7 @@ from checkout import check_path, install_files
 ROOT = Path(__file__).resolve().parents[1]
 ADDON = "script.tessera.home"
 REQUIRED = {"addon.xml", "LICENSE", "NOTICE.md", "README.md", "default.py", "add_to_tessera.py",
-             "add_to_standalone.py", "resources/lib/launcher.py",
-             "resources/skins/Default/1080i/ScriptTesseraHomeCanvas.xml"}
+            "resources/lib/launcher.py", "resources/skins/Default/1080i/ScriptTesseraHomeCanvas.xml"}
 VERSION = r"[0-9]+\.[0-9]+\.[0-9]+"
 
 
@@ -44,9 +43,10 @@ def validate_sources(root):
             or python[0].get("optional", "false") != "false"):
         raise ValueError("addon.xml: expected a required xbmc.python dependency")
     scripts = manifest.findall("extension[@point='xbmc.python.script']")
-    context = manifest.findall("extension[@point='kodi.context.item']/menu/item")
+    menus = manifest.findall("extension[@point='kodi.context.item']/menu")
     if ([node.get("library") for node in scripts] != ["default.py"]
-            or [node.get("library") for node in context] != ["add_to_tessera.py", "add_to_standalone.py"]):
+            or [menu.get("id") for menu in menus] != ["kodi.core.main"]
+            or [node.get("library") for node in menus[0].iter("item")] != ["add_to_tessera.py"]):
         raise ValueError("addon.xml: unexpected script or context entry points")
     metadata = manifest.findall("extension[@point='xbmc.addon.metadata']")
     if len(metadata) != 1 or not metadata[0].findtext("license", "").strip():
