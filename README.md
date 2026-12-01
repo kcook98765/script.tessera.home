@@ -2,13 +2,13 @@
 
 Your media, your mosaic.
 
-Tessera Home (`script.tessera.home`) is a standalone full-screen tile canvas for organizing media, artwork and shortcuts while keeping your selected skin. **ALPHA 0.1.8** targets **Kodi 21 Omega**. Stock Estuary on Kodi 21.3 is the primary supported environment.
+Tessera Home (`script.tessera.home`) is a standalone full-screen tile canvas for organizing media, artwork and shortcuts while keeping your selected skin. **ALPHA 0.1.9** targets **Kodi 21 Omega**. Stock Estuary on Kodi 21.3 is the primary supported environment.
 
 ![Tessera Home canvas with movies, TV, music and shortcuts](resources/screenshots/01-home-canvas.png)
 
 ## Install
 
-Follow the **kcook-lab-repo** installation instructions. In Kodi, choose **Install from repository → kcook-lab-repo → Program add-ons → Tessera Home**. Check **Add-on information** for version **0.1.8** and add-on ID `script.tessera.home`. [Repository setup](https://github.com/kcook98765/kcook-lab-repo#repository-installation)
+Follow the **kcook-lab-repo** installation instructions. In Kodi, choose **Install from repository → kcook-lab-repo → Program add-ons → Tessera Home**. Check **Add-on information** for version **0.1.9** and add-on ID `script.tessera.home`. [Repository setup](https://github.com/kcook98765/kcook-lab-repo#repository-installation)
 
 For a manual install, use an available install ZIP from [GitHub Releases](https://github.com/kcook98765/script.tessera.home/releases), compare its SHA-256 with the release checksum, then use **Add-ons → Install from zip file**. See the [user guide](docs/USER-GUIDE.md) for details.
 

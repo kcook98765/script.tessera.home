@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.9 ALPHA
+
+- Use the canonical archive timestamp for installation through kcook-lab-repo on Kodi 21 Omega.
+
 ## 0.1.8 ALPHA
 
 - Document standalone installation on Kodi 21 Omega through kcook-lab-repo and the GitHub install ZIP.
