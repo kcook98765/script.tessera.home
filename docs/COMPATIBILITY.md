@@ -4,8 +4,8 @@ Tessera Home targets Kodi 21.3 Omega. The table describes native checks on a man
 
 | Skin | Standalone canvas | Native library and return | Add to Tessera | Automatic startup | Alternative Home |
 | --- | --- | --- | --- | --- | --- |
-| Estuary, bundled with Kodi 21.3 | Verified from Program add-ons, including repeated exit and restart | Movies and Back to the same canvas verified | Movie verified, including destination, appearance and save | Excluded | Excluded |
-| Confluence 5.0.9 | Launch, directional focus and repeated exit verified | First-run native prompt observed, full handoff pending | Untested | Excluded | Excluded |
+| Estuary, bundled with Kodi 21.3 | Verified from Program add-ons, including Favourites launch, repeated exit, restart, disablement and uninstall | Movies and Back to the same canvas verified. Synthetic movie playback and Stop returned to the same canvas. | Movie verified, including destination, appearance and save | Excluded | Excluded |
+| Confluence 5.0.9 | Launch, directional focus and repeated exit verified | Confluence first-use help was observed. The managed runtime exited during the subsequent capture attempt, so library handoff remains unqualified. | Untested | Excluded | Excluded |
 | Aeon Nox: SiLVO, Arctic Horizon 2, Arctic Fuse 2, Arctic: Zephyr – Reloaded, Aura and Rapier | Untested | Untested | Untested | Excluded | Excluded |
 
 Skin font sets can change the size and hierarchy of the text in Tessera Home. Physical remotes, Android TV, Windows and other Kodi generations are outside this tested matrix.
