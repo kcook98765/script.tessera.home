@@ -26,13 +26,18 @@ class PreviewPicker(xbmcgui.WindowXMLDialog):
         self.setFocusId(LIST)
 
     def onClick(self, controlId):
-        if controlId == LIST:
+        if controlId == LIST and self.selection == -1:
             rows = cast(xbmcgui.ControlList, self.getControl(LIST))
-            self.selection = rows.getSelectedPosition()
-            self.close()
+            index = rows.getSelectedPosition()
+            if 0 <= index < len(self.entries):
+                self.selection = index
+                self.close()
 
     def onAction(self, action):
-        if action.getId() in (xbmcgui.ACTION_PREVIOUS_MENU, xbmcgui.ACTION_NAV_BACK):
+        code = action.getId()
+        if code == xbmcgui.ACTION_SELECT_ITEM and self.getFocusId() == LIST:
+            self.onClick(LIST)
+        elif code in (xbmcgui.ACTION_PREVIOUS_MENU, xbmcgui.ACTION_NAV_BACK):
             self.close()
 
 

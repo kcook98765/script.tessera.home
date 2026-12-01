@@ -13,8 +13,8 @@ Use the program entry's **Add to favourites** action to launch from Kodi Favouri
 Use the directional buttons to move focus, and press **Left** or **Right** beyond the corresponding edge to switch pages. **Select** opens a tile. Use **Up** from the top row to reach the toolbar.
 
 - **Edit Home** enables tile placement. Select a tile, move it with the arrows, and select again to place it. **Back** cancels the current change.
-- **Resize** previews a footprint for the selected tile. Choose a size that fits, then save it on the canvas.
-- **Tile** opens the content, action and appearance tools, including add, duplicate, delete and transfer to another page. Content and appearance can be edited independently.
+- **Resize** previews a footprint for the selected tile. Choose a size that fits, then save it on the canvas. To transfer a tile, carry it to the edge and continue onto the next page.
+- **Tile** opens the content, action and appearance tools, including add, duplicate and delete. Content and appearance can be edited independently.
 - **Canvas** manages pages, backgrounds, presets, page appearance and defaults. A new page can be empty, use a template, or be populated from an eligible Kodi favourite or smart playlist.
 - **Undo** reverses the most recent committed edit in the current edit session. **Reduce motion** turns off optional movement effects.
 
