@@ -2,12 +2,12 @@
 
 ## Install and open
 
-ALPHA 0.1.8 targets **Kodi 21 Omega**. Automatic startup and alternative Home are excluded.
+ALPHA 0.1.9 targets **Kodi 21 Omega**. Automatic startup and alternative Home are excluded.
 
 To install through the repository, use these steps.
 
 1. Follow the [kcook-lab-repo setup instructions](https://github.com/kcook98765/kcook-lab-repo#repository-installation).
-2. In Kodi, choose **Install from repository → kcook-lab-repo → Program add-ons → Tessera Home**. Check the entry for version **0.1.8**.
+2. In Kodi, choose **Install from repository → kcook-lab-repo → Program add-ons → Tessera Home**. Check the entry for version **0.1.9**.
 3. Open **Add-ons → Program add-ons → Tessera Home**. **Add-on information** identifies the add-on as `script.tessera.home`.
 
 For a manual ZIP install, use these steps.

@@ -1,13 +1,13 @@
 # Kodi compatibility
 
-Tessera Home ALPHA 0.1.8 targets **Kodi 21 Omega**. Tests use managed Kodi 21.3 on Linux with a synthetic offline library. Kodi’s active skin provides native windows, modal dialogs and fonts. Tessera Home supplies its own canvas and artwork.
+Tessera Home ALPHA 0.1.9 targets **Kodi 21 Omega**. Tests use managed Kodi 21.3 on Linux with a synthetic offline library. Kodi’s active skin provides native windows, modal dialogs and fonts. Tessera Home supplies its own canvas and artwork.
 
 | Skin | Standalone canvas | Native library and return | Add to Tessera | Automatic startup | Alternative Home |
 | --- | --- | --- | --- | --- | --- |
 | Estuary, bundled with Kodi 21.3 | Clean installation, Program add-ons, Favourites, repeated launch and exit, upgrade from 0.1.7 and two-profile persistence | Native Movies, TV and Music windows and Back to the same canvas. Movie playback and Stop returned to the canvas. | Movie context additions during a live Movies visit | Excluded | Excluded |
 | Confluence 5.0.9 | User-configured program shortcut below Home’s Add-ons menu, canvas interaction and Exit | Native Movies, movie playback and Stop, and Back to the same canvas | Context saves remain outside the qualified Confluence scope | Excluded | Excluded |
 
-In Confluence Skin Settings, assign Tessera Home to a **Program Add-ons** shortcut. On Confluence Home, highlight **Add-ons**, press **Down** twice and select its icon. The stock Movies first-use control and the 0.1.8 shortcut, playback and return test ran without the earlier Confluence exit. The original cause remains open. [Confluence investigation](https://github.com/kcook98765/script.tessera.home/issues/6)
+In Confluence Skin Settings, assign Tessera Home to a **Program Add-ons** shortcut. On Confluence Home, highlight **Add-ons**, press **Down** twice and select its icon. The stock Movies first-use control and the 0.1.9 shortcut, playback and return test ran without the earlier Confluence exit. The original cause remains open. [Confluence investigation](https://github.com/kcook98765/script.tessera.home/issues/6)
 
 The test scope covers these two skins on managed Linux. Other skins, other platforms and physical remotes are outside that scope.
 

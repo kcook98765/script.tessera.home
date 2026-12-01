@@ -102,7 +102,7 @@ def build(directory, version, files):
     output = directory / f"{ADDON}-{version}.zip"
     with ZipFile(output, "x") as package:
         for name, path in files.items():
-            entry = ZipInfo(f"{ADDON}/{name}", (2026, 11, 29, 0, 0, 0))
+            entry = ZipInfo(f"{ADDON}/{name}", (1980, 1, 1, 0, 0, 0))
             entry.create_system = 3
             entry.external_attr = 0o100644 << 16
             package.writestr(entry, path.read_bytes(), compress_type=ZIP_DEFLATED, compresslevel=9)
