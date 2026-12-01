@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.6 ALPHA
 
 - Ported Tessera’s full-screen canvas, editing tools, appearance and media tile model from the paired Tessera companion.
 - Added a standalone program entry, independent profile storage, native Kodi selectors, and a native library context action.

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="script.tessera.home" name="Tessera Home" version="0.1.5" provider-name="Tessera contributors">
+<addon id="script.tessera.home" name="Tessera Home" version="0.1.6" provider-name="Tessera contributors">
     <requires>
         <import addon="xbmc.python" version="3.0.1" />
     </requires>
@@ -19,10 +19,11 @@
         </menu>
     </extension>
     <extension point="xbmc.addon.metadata">
-        <summary lang="en_GB">A customizable, standalone tile canvas for Kodi</summary>
+        <summary lang="en_GB">A customizable tile canvas for Kodi (ALPHA)</summary>
         <description lang="en_GB">Your media, your mosaic.
 
-Open Tessera Home from Program add-ons without switching skins. Arrange media, shortcuts and artwork across pages with a directional remote. Move and resize tiles, or add supported Kodi library items from their context menus. This development candidate targets Kodi 21 (Omega).</description>
+Open Tessera Home from Program add-ons without switching skins. Arrange media, shortcuts and artwork across pages with a directional remote. Move and resize tiles, or add supported Kodi library items from their context menus. This initial ALPHA targets Kodi 21.3 (Omega).</description>
+        <news>Initial standalone ALPHA for Kodi Omega. Includes canvas editing, library routes and Add to Tessera.</news>
         <platform>all</platform>
         <license>GPL-2.0-only for code; CC BY-SA 4.0 for brand artwork</license>
         <source>https://github.com/kcook98765/script.tessera.home</source>
@@ -30,6 +31,9 @@ Open Tessera Home from Program add-ons without switching skins. Arrange media, s
         <assets>
             <icon>resources/branding/icon.png</icon>
             <fanart>resources/fanart.jpg</fanart>
+            <screenshot>resources/screenshots/01-home-canvas.png</screenshot>
+            <screenshot>resources/screenshots/02-cinema-showcase.png</screenshot>
+            <screenshot>resources/screenshots/03-add-to-tessera.png</screenshot>
         </assets>
     </extension>
 </addon>

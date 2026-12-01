@@ -1,4 +1,4 @@
-# Development draft · standalone Mode A
+# Development guide
 
 ## Reuse and boundaries
 
