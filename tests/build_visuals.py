@@ -268,7 +268,7 @@ def window_tree():
     tag(shade, 'visible', ' | '.join(f'!String.IsEmpty(Window.Property(Tessera.{key}))'
                                      for key in ('Backdrop', 'FocusArt', 'FocusStill')))
     brand = image(controls, 96, 51, 40, 40, "tessera-mark.png")
-    wordmark = label(controls, 153, 44, 190, 54, "TESSERA", "font25_title", MINT)
+    wordmark = label(controls, 153, 44, 190, 54, "TESSERA HUB", "font20_title", MINT)
     for element in (brand, wordmark):
         tag(element, 'visible', 'String.IsEmpty(Window.Property(Tessera.HideBrand))')
     label(controls, 350, 17, 815, 100, info('PageName'), 'font60', PALE)

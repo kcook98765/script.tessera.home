@@ -23,7 +23,7 @@ from .identity import ADDON_ID
 
 _LEGACY = 'script.mosaic.layout'
 _PRIMARY = 'canvas-v5.json'
-_OCCUPIED = 'Tessera already has saved or unfinished profile data. Nothing was imported.'
+_OCCUPIED = 'Tessera Hub already has saved or unfinished profile data. Nothing was imported.'
 
 
 class MigrationError(Exception):
@@ -174,7 +174,7 @@ def _publish(root, lock_name, data):
                     os.fsync(root)
             except OSError:
                 if published:
-                    raise MigrationError('The canvas was created. Reopen Tessera to check the saved layout.') from None
+                    raise MigrationError('The canvas was created. Reopen Tessera Hub to check the saved layout.') from None
                 raise
 
 
@@ -201,6 +201,6 @@ def import_legacy(target_store: CanvasStore, legacy_profile: Path, *, use_backup
                 _publish(root, lock.name, data)
         return book
     except BlockingIOError:
-        raise MigrationError('The Tessera canvas is busy. Close the editor and try again.') from None
+        raise MigrationError('The Tessera Hub canvas is busy. Close the editor and try again.') from None
     except (OSError, ValueError, NotImplementedError):
-        raise MigrationError('Could not safely create the Tessera canvas in the local profile.') from None
+        raise MigrationError('Could not safely create the Tessera Hub canvas in the local profile.') from None

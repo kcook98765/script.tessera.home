@@ -294,7 +294,7 @@ class Launcher:
         elif self.editing:
             mode, hint = 'EDIT HOME', 'Select a tile to move.   Up for tools.   Back to finish.'
         else:
-            mode, hint = 'TESSERA HOME', 'Select to open.   Arrows at the edge change page.   Up for tools.   Back to exit.'
+            mode, hint = 'TESSERA HUB', 'Select to open.   Arrows at the edge change page.   Up for tools.   Back to exit.'
         if self.key is None and not grid.pending:
             hint = 'Left or Right changes page.   Up for tools.   Select to add tiles.'
         props = {'Mode': mode, 'Hint': self.notice or hint, 'Editing': '1' if self.editing else '',
@@ -604,7 +604,7 @@ class Launcher:
 
     def appearance(self, old, background=False, caption='Tile appearance', tile_key=None):
         settings = (['Background source', 'Theme', 'Resource image', 'Backdrop shade', 'Tile spacing',
-                     'Rotation interval', 'Tessera wordmark', 'Local image', 'Clear overrides'] if background else
+                     'Rotation interval', 'Tessera Hub wordmark', 'Local image', 'Clear overrides'] if background else
                     ['Style preset', *TILE_APPEARANCE, 'Clear overrides'])
         i = self.choose('Page background' if background else caption, settings)
         if i is None:
@@ -648,7 +648,7 @@ class Launcher:
             'Background source': ('mode', styles.BACKGROUND_ENUMS['mode']),
             'Tile spacing': ('density', styles.BACKGROUND_ENUMS['density']),
             'Rotation interval': ('rotation', (30, 60, 300)),
-            'Tessera wordmark': ('wordmark', styles.BACKGROUND_ENUMS['wordmark']),
+            'Tessera Hub wordmark': ('wordmark', styles.BACKGROUND_ENUMS['wordmark']),
             'Artwork framing': ('fit', styles.TILE_ENUMS['fit']), 'Backdrop shade': ('shade', styles.TILE_ENUMS['shade']),
             'Background shade': ('shade', styles.TILE_ENUMS['shade']),
             'Show title': ('show_title', (True, False)),

@@ -1,4 +1,4 @@
-"""Explicit Program add-on / RunScript entry point for Tessera Home."""
+"""Explicit Program add-on / RunScript entry point for Tessera Hub."""
 
 import sys
 

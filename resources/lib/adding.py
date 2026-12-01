@@ -187,7 +187,7 @@ def choose_preview(book, ref, dialog, members, *, confirm=True, visual_choose=No
     if not labels:
         raise AddError('All eight pages are full.')
     destination_title = 'Choose a page with free space' if len(pages) < len(book.pages) else 'Choose page'
-    caption = 'Add to Tessera · ' + destination_title
+    caption = 'Add to Tessera Hub · ' + destination_title
     if visual_choose is None:
         dest = _select(dialog, caption, labels)
     else:
@@ -233,7 +233,7 @@ def choose_preview(book, ref, dialog, members, *, confirm=True, visual_choose=No
         detail = (f'Add “{title}” to {"new page " if new else ""}“{name}”?\n'
                   f'Row {tile.y+1}, column {tile.x+1}.')
     return result if not confirm or dialog.yesno(
-        'Add to Tessera', detail + '\nAppearance: ' + (preset or 'page default')) else None
+        'Add to Tessera Hub', detail + '\nAppearance: ' + (preset or 'page default')) else None
 
 
 def run_add(store, dialog, busy, choose_ref, members, *, visual_choose=None, artwork=None):
@@ -243,7 +243,7 @@ def run_add(store, dialog, busy, choose_ref, members, *, visual_choose=None, art
     and raises on conflict. Never fall back to an unconditional save.
     """
     if busy():
-        raise AddError('Finish editing Tessera before adding from the library.')
+        raise AddError('Finish editing Tessera Hub before adding from the library.')
     book, revision = store.snapshot()
     # A bounded prefix of an oversized file is not an exact revision.
     if any(blob is not None and len(blob) > MAX_BYTES for blob in revision):
@@ -255,6 +255,6 @@ def run_add(store, dialog, busy, choose_ref, members, *, visual_choose=None, art
     if preview is None:
         return False
     if store.snapshot() != (book, revision) or busy():
-        raise AddError('Tessera changed while the dialog was open. Open Add to Tessera again.')
+        raise AddError('Tessera Hub changed while the dialog was open. Open Add to Tessera Hub again.')
     store.save_if_unchanged(preview.book, revision)
     return True

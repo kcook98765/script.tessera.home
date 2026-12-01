@@ -1,4 +1,4 @@
-name: Tessera Home checks
+name: Tessera Hub checks
 
 on:
   pull_request:

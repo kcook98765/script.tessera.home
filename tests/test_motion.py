@@ -778,7 +778,7 @@ class MotionTests(unittest.TestCase):
         self.remote('left', 'select', 'select')  # Canvas → Page preset → Minimal
         self.assertEqual(self.store.load()[0].page.grid, MINIMAL)
         self.remote('up', 'right', 'right', 'select')  # Presets again
-        self.assertEqual(self.services.choose.call_args.args[1], ['Tessera', 'Traditional', 'Minimal'])
+        self.assertEqual(self.services.choose.call_args.args[1], ['Tessera Hub', 'Traditional', 'Minimal'])
 
     def test_widgets_retain_metadata_and_only_refresh_on_transitions(self):
         card = Media('movie', 1, 'A film', 'image://poster', '2024', '', 90)

@@ -1,1 +1,1 @@
-"""Tessera companion modules."""
+"""Bundled Tessera Hub modules."""

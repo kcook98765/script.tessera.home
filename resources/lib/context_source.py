@@ -182,5 +182,5 @@ def choices(source):
                 if len(seen) == 32:
                     break
     if not options:
-        raise AddError('No unambiguous content is available for this item in Tessera’s library selection.')
+        raise AddError('No unambiguous content is available for this item in Tessera Hub’s library selection.')
     return options
