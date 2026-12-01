@@ -15,8 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ADDON = "script.tessera.home"
 REQUIRED = {"addon.xml", "LICENSE", "NOTICE.md", "README.md", "default.py", "add_to_tessera.py",
              "add_to_standalone.py", "resources/lib/launcher.py",
-             "resources/skins/Default/1080i/ScriptTesseraHomeCanvas.xml",
-             "resources/skins/Default/1080i/ScriptTesseraHomePicker.xml"}
+             "resources/skins/Default/1080i/ScriptTesseraHomeCanvas.xml"}
 VERSION = r"[0-9]+\.[0-9]+\.[0-9]+"
 
 

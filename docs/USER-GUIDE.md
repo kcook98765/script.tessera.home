@@ -24,7 +24,7 @@ Use the directional buttons to move focus, and press **Left** or **Right** beyon
 
 Edit the tile or page and browse the available options. Choose colors, title visibility, foreground images, opacity and placement. You can reuse an appearance on another tile through the copy and paste actions. Page styling provides matching controls for the background and page defaults. Local artwork is imported into the current Tessera Home profile. Installed Kodi image and icon packs are optional.
 
-The option picker previews the available choices. For changes staged on the canvas, **Select** saves the composition and **Back** discards it.
+The option picker shows descriptions and thumbnails where available. For changes staged on the canvas, **Select** saves the composition and **Back** discards it.
 
 ## Add media
 

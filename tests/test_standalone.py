@@ -11,7 +11,7 @@ from unittest import TestCase
 from unittest.mock import Mock, patch
 from xml.etree import ElementTree as ET
 
-from resources.lib.identity import ADDON_ID, HOME_WINDOW, PREFIX
+from resources.lib.identity import ADDON_ID, HOME_WINDOW
 from resources.lib import renderer, visual_selector
 from resources.lib.canvasstore import CanvasStore
 from resources.lib.editor import Launcher
@@ -220,25 +220,24 @@ class StandaloneBoundaries(TestCase):
                     source.from_listitem(item, folder, '')
 
     def test_xml_defaults_and_local_static_textures(self):
-        for name, control in [('Canvas', str(renderer.EDIT)), ('Picker', '510')]:
-            xml = ET.parse(SKIN / '1080i' / f'ScriptTesseraHome{name}.xml')
-            self.assertEqual(xml.findtext('defaultcontrol'), control)
-            self.assertIsNotNone(xml.find(f".//control[@id='{control}']"))
-            self.assertFalse(xml.findall('.//include'))
-            for node in xml.iter():
-                if node.tag.startswith('texture') and node.text and not node.text.startswith('$INFO'):
-                    self.assertTrue((SKIN / 'media' / node.text).is_file(), node.text)
-        self.assertIsNotNone(ET.parse(SKIN / '1080i' / 'ScriptTesseraHomeCanvas.xml').find(
-            f".//control[@id='{renderer.EXIT}']"))
+        xml = ET.parse(SKIN / '1080i' / 'ScriptTesseraHomeCanvas.xml')
+        self.assertEqual(xml.findtext('defaultcontrol'), str(renderer.EDIT))
+        self.assertIsNotNone(xml.find(f".//control[@id='{renderer.EDIT}']"))
+        self.assertIsNotNone(xml.find(f".//control[@id='{renderer.EXIT}']"))
+        self.assertFalse(xml.findall('.//include'))
+        for node in xml.iter():
+            if node.tag.startswith('texture') and node.text and not node.text.startswith('$INFO'):
+                self.assertTrue((SKIN / 'media' / node.text).is_file(), node.text)
 
-    def test_preview_properties_do_not_use_companion_marker(self):
-        entries = visual_selector._items([visual_selector.Row('Position', preview=visual_selector.Preview(
-            cells=('FF010203',) * 9))], Mock())
-        item = entries[0]
-        keys = {call.args[0] for call in item.setProperty.call_args_list}
-        self.assertTrue(all(key.startswith(PREFIX + 'Preview.') for key in keys))
-        self.assertIn(PREFIX + 'Preview.Cell10', keys)
-        self.assertNotIn(PREFIX + 'Preview.Cell3', keys)
+    def test_visual_picker_uses_kodi_selection_and_preserves_cancellation(self):
+        factory, dialog = Mock(), Mock()
+        row = visual_selector.Row('Home', '1 free cell', visual_selector.Preview('/sample.png'))
+        dialog.select.side_effect = (0, -1)
+        self.assertEqual(visual_selector.select(dialog, 'Choose page', [row], list_item=factory), 0)
+        factory.assert_called_once_with('Home', '1 free cell', offscreen=True)
+        factory.return_value.setArt.assert_called_once_with({'thumb': '/sample.png', 'icon': '/sample.png'})
+        dialog.select.assert_called_once_with('Choose page', [factory.return_value], preselect=-1, useDetails=True)
+        self.assertIsNone(visual_selector.select(dialog, 'Choose page', [row], list_item=factory))
 
     def test_mosaic_copy_target_never_uses_companion_path(self):
         from resources.lib import migration
