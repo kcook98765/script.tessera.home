@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="script.tessera.home" name="Tessera Home" version="0.1.7" provider-name="Tessera contributors">
+<addon id="script.tessera.home" name="Tessera Home" version="0.1.8" provider-name="Tessera contributors">
     <requires>
         <import addon="xbmc.python" version="3.0.1" />
     </requires>
@@ -23,7 +23,7 @@
         <description lang="en_GB">Your media, your mosaic.
 
 Open Tessera Home from Program add-ons without switching skins. Arrange media, shortcuts and artwork across pages with a directional remote. Move and resize tiles, or add a movie from the native library during a Movies visit opened from the canvas. This ALPHA targets Kodi 21.3 (Omega).</description>
-        <news>Limits the native movie context action to a live Movies visit from Tessera Home.</news>
+        <news>ALPHA 0.1.8 for standalone use on Kodi 21 Omega. Includes in-canvas media selection and Add to Tessera during a live Movies visit from the canvas.</news>
         <platform>all</platform>
         <license>GPL-2.0-only for code; CC BY-SA 4.0 for brand artwork</license>
         <source>https://github.com/kcook98765/script.tessera.home</source>
