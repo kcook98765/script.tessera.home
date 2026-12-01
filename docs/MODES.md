@@ -2,7 +2,7 @@
 
 ## Standalone
 
-Launch from **Program add-ons**, Kodi Favourites, or a skin menu that accepts `RunScript(script.tessera.home)`. The full-screen canvas has an explicit **Exit** button. **Back** cancels the active edit, leaves editing, or exits from browsing.
+Launch from **Program add-ons**, Kodi Favourites, or a compatible skin’s configured Program Add-ons shortcut. [Tested launch paths](COMPATIBILITY.md#launch-and-return) The full-screen canvas has an explicit **Exit** button. **Back** cancels the active edit, leaves editing, or exits from browsing.
 
 Certain native destinations can use Kodi's normal history to return to the same Tessera canvas. Skin navigation, an explicit Home action and some destinations can replace that history. In those cases launch Tessera Home again to resume the canvas.
 
