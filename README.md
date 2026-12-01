@@ -6,6 +6,9 @@ Tessera Hub (`script.tessera.home`) is a standalone full-screen tile canvas for 
 
 Install Tessera Hub on its own. It opens on demand without replacing Kodi Home or starting automatically. Stock Estuary on Kodi 21.3 is the reference environment; see the [compatibility record](docs/COMPATIBILITY.md) for tested workflows and limits. No development tools or AI service are required to use the add-on.
 
+**Kodi Forum:** [Project discussion](https://forum.kodi.tv/showthread.php?tid=390070) for community questions and feedback.
+Use [GitHub Issues](https://github.com/kcook98765/script.tessera.home/issues) for reproducible defects.
+
 ## Install
 
 Follow the [kcook-lab-repo installation guide](https://github.com/kcook98765/kcook-lab-repo#repository-installation) and choose **Install from repository → kcook-lab-repo → Program add-ons → Tessera Hub** (`script.tessera.home`). Check for version **0.1.10**.

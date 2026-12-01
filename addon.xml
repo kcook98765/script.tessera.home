@@ -22,6 +22,7 @@ Open Tessera Hub from Program add-ons without switching skins. Arrange media, sh
         <news>0.1.10 ALPHA renames the standalone canvas to Tessera Hub and provides one Add to Tessera Hub action during a Movies visit opened from the canvas.</news>
         <platform>all</platform>
         <license>GPL-2.0-only for code; CC BY-SA 4.0 for brand artwork</license>
+        <forum>https://forum.kodi.tv/showthread.php?tid=390070</forum>
         <source>https://github.com/kcook98765/script.tessera.home</source>
         <website>https://github.com/kcook98765/script.tessera.home</website>
         <assets>
