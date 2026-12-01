@@ -2,11 +2,21 @@
 
 ## Install and open
 
-1. Download the Tessera Home install ZIP from the project's GitHub release. The filename starts with `script.tessera.home-`. Compare its SHA-256 with the checksum attached to the same release.
-2. In Kodi, open **Add-ons → Install from zip file** and select the ZIP. Kodi may ask you to enable **Unknown sources**. You can turn it off again after installation.
-3. Open **Add-ons → Program add-ons → Tessera Home**. **Add-on information** identifies the standalone version as `script.tessera.home`.
+ALPHA 0.1.8 targets **Kodi 21 Omega**. Automatic startup and alternative Home are excluded.
 
-Use the program entry's **Add to favourites** action to launch from Kodi Favourites. A skin that accepts custom commands can use `RunScript(script.tessera.home)` for a user-created menu entry.
+To install through the repository, use these steps.
+
+1. Follow the [kcook-lab-repo setup instructions](https://github.com/kcook98765/kcook-lab-repo#repository-installation).
+2. In Kodi, choose **Install from repository → kcook-lab-repo → Program add-ons → Tessera Home**. Check the entry for version **0.1.8**.
+3. Open **Add-ons → Program add-ons → Tessera Home**. **Add-on information** identifies the add-on as `script.tessera.home`.
+
+For a manual ZIP install, use these steps.
+
+1. Download an available Tessera Home install ZIP from the project's [GitHub Releases](https://github.com/kcook98765/script.tessera.home/releases). The filename starts with `script.tessera.home-`. Compare its SHA-256 with the checksum attached to the same release.
+2. In Kodi, open **Add-ons → Install from zip file** and select the ZIP. Kodi may ask you to enable **Unknown sources**. You can turn it off again after installation.
+3. Open Tessera Home from **Program add-ons**.
+
+Choose **Add to favourites** on the program entry to launch from Kodi Favourites. A compatible skin can use a user-configured program shortcut or the custom command `RunScript(script.tessera.home)`.
 
 ## Arrange the canvas
 
@@ -28,13 +38,13 @@ The option picker shows descriptions and thumbnails where available. For changes
 
 ## Add media
 
-From Tessera Home, select **Movies**. In Kodi’s native movie library, open an eligible movie’s context menu. Choose **Add to Tessera**, the destination page and a tile appearance. Confirm to save and stay in the library. Back returns to the canvas when Kodi preserves its window history. If the paired Tessera skin offers both actions, use **Add to Tessera Home (standalone)**.
+From Tessera Home, select **Movies**. In Kodi’s native movie library, open an eligible movie’s context menu. Choose **Add to Tessera**, the destination page and a tile appearance. Confirm to save and stay in the library. Back returns to the canvas when Kodi preserves its window history.
 
-From a movie with verified cast metadata, the same action may offer an actor. For TV, music, actors, favourites and supported smart playlists, use **Edit Home → Tile → Add content tile**. The **Playlists** shortcut opens Kodi’s video playlist browser for ordinary lists. The native action requires an eligible library row and a live Movies visit from the canvas. On a fresh launch of the library, open Tessera Home first or select media in the canvas.
+For movies, TV, music, actors, favourites and supported smart playlists, use **Edit Home → Tile → Add content tile**. The **Playlists** shortcut opens Kodi’s video playlist browser for ordinary lists. The native context action requires an eligible movie library row and a live Movies visit from the canvas. [Compatibility and context limits](COMPATIBILITY.md)
 
 ## Recover or remove
 
 - If a page or tile uses an unavailable library item, pack or add-on, open **Edit Home** and choose another source or remove the tile. Kodi's library and the rest of the layout remain usable.
 - If a native destination stays open, use that window's regular Back or Home action. You can reopen Tessera Home from Program add-ons or Favourites.
 - To disable or uninstall, first exit the canvas. In **Add-on information** for `script.tessera.home`, choose **Disable** or **Uninstall**. Kodi also offers control over retaining the add-on's saved settings when uninstalling.
-- To back up pages and imported artwork, close Kodi and copy the add-on data directory for `script.tessera.home` inside the appropriate Kodi profile. Restore only into that same profile and identity with Kodi closed. The original Tessera companion uses a separate directory.
+- To back up pages and imported artwork, close Kodi and copy the add-on data directory for `script.tessera.home` inside the appropriate Kodi profile. Restore only into that same profile and identity with Kodi closed.

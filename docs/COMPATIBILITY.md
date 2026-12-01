@@ -1,15 +1,15 @@
 # Kodi compatibility
 
-Tessera Home targets Kodi 21.3 Omega. The table describes native checks on a managed Linux runtime with the offline sample library. Kodi's active skin provides native windows, modal dialogs and fonts. Tessera Home supplies its own canvas and tile artwork.
+Tessera Home ALPHA 0.1.8 targets **Kodi 21 Omega**. Tests use managed Kodi 21.3 on Linux with a synthetic offline library. Kodi’s active skin provides native windows, modal dialogs and fonts. Tessera Home supplies its own canvas and artwork.
 
 | Skin | Standalone canvas | Native library and return | Add to Tessera | Automatic startup | Alternative Home |
 | --- | --- | --- | --- | --- | --- |
-| Estuary, bundled with Kodi 21.3 | Verified from Program add-ons, including Favourites launch, repeated exit, restart, disablement and uninstall | Movies and Back to the same canvas verified. Synthetic movie playback and Stop returned to the same canvas. | Movie verified during a live Movies visit from Tessera Home, including destination, appearance and save | Excluded | Excluded |
-| Tessera 0.8.7 with its 0.8.7 layout companion | Co-installation with standalone 0.1.7 and launch by ID verified. The canvas opened under both Estuary and Tessera. | Movies and Back to the same canvas verified with Tessera active. | Both native movie labels were observed during the live visit. Saving under the paired skin remains to be tested. | Excluded | Excluded |
-| Confluence 5.0.9 | Launch, directional focus and repeated exit verified | Confluence first-use help was observed. The managed runtime exited during the subsequent capture attempt, so library handoff remains unqualified. | Untested | Excluded | Excluded |
-| Aeon Nox: SiLVO, Arctic Horizon 2, Arctic Fuse 2, Arctic: Zephyr – Reloaded, Aura and Rapier | Untested | Untested | Untested | Excluded | Excluded |
+| Estuary, bundled with Kodi 21.3 | Clean installation, Program add-ons, Favourites, repeated launch and exit, upgrade from 0.1.7 and two-profile persistence | Native Movies, TV and Music windows and Back to the same canvas. Movie playback and Stop returned to the canvas. | Movie context additions during a live Movies visit | Excluded | Excluded |
+| Confluence 5.0.9 | User-configured program shortcut below Home’s Add-ons menu, canvas interaction and Exit | Native Movies, movie playback and Stop, and Back to the same canvas | Context saves remain outside the qualified Confluence scope | Excluded | Excluded |
 
-Skin font sets can change the size and hierarchy of the text in Tessera Home. Physical remotes, Android TV, Windows and other Kodi generations are outside this tested matrix.
+In Confluence Skin Settings, assign Tessera Home to a **Program Add-ons** shortcut. On Confluence Home, highlight **Add-ons**, press **Down** twice and select its icon. The stock Movies first-use control and the 0.1.8 shortcut, playback and return test ran without the earlier Confluence exit. The original cause remains open. [Confluence investigation](https://github.com/kcook98765/script.tessera.home/issues/6)
+
+The test scope covers these two skins on managed Linux. Other skins, other platforms and physical remotes are outside that scope.
 
 ## Library actions
 
@@ -17,15 +17,13 @@ Open Movies from Tessera Home before opening the native context menu. The extens
 
 | Media | Selection path | Native qualification |
 | --- | --- | --- |
-| Movie | **Add to Tessera** during the live Movies visit | Verified in Estuary |
-| TV show, season and individual episode | Select from the canvas | Native context excluded in this ALPHA |
-| Artist, album and song | Select from the canvas | Native context excluded in this ALPHA |
-| Actor | Choose a verified cast member from an eligible movie or select an actor in the canvas | Static route checks |
+| Movie | **Add to Tessera** during the live Movies visit, or select in the canvas | Estuary |
+| TV show, season and individual episode | Select from the canvas | Individual episode verified in the Estuary canvas. Native context excluded. |
+| Artist, album and song | Select from the canvas | Artist verified in the Estuary canvas. Native context excluded. |
+| Actor | Select an actor in the canvas | Verified in the Estuary canvas |
 | Movie set and music video | Select from the canvas where available | Native context excluded in this ALPHA |
 | Favourite | Choose it from **Edit Home → Tile → Add content tile**, or create a page from eligible favourites | Static source checks |
-| Movie smart playlist | Select a compatible local `.xsp` in Tessera Home. Use the native **Playlists** shortcut for ordinary video playlists. | Static source checks |
+| Movie smart playlist | Select a compatible local `.xsp` in Tessera Home. Use the native **Playlists** shortcut for ordinary video playlists. | Compatible movie smart playlist verified in the Estuary canvas |
 | Plug-in row | Use the in-canvas picker for configured video add-on shortcuts | Static source checks |
 
-Use **Add to Tessera Home (standalone)** when the paired Tessera skin exposes both context actions. The paired skin’s menu may clip the end of that label. Each add-on keeps its own layout. Both Program entries can read **Tessera Home** when installed together. To identify the standalone entry, check its add-on information for `script.tessera.home` and its distinct icon.
-
-The 0.1.6 prerelease exposed context actions directly from native library windows. Those actions reproduced a Kodi crash on the managed Omega build when selected before the canvas had opened. The 0.1.7 scope is the live Movies visit. [Context investigation](https://github.com/kcook98765/script.tessera.home/issues/7)
+The earlier direct-library action failed during Kodi’s context-script initialization on the managed Omega build. Moving the add-on’s UI later would still invoke that initialization first. This ALPHA retains the live Movies guard and the in-canvas alternatives. [Context follow-up](https://github.com/kcook98765/script.tessera.home/issues/9)
