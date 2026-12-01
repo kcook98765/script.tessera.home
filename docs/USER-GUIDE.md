@@ -28,9 +28,9 @@ The option picker shows descriptions and thumbnails where available. For changes
 
 ## Add media
 
-Open the context menu on an eligible movie, show, season, episode, album, artist or song in a native Kodi library view. Choose **Add to Tessera**, the destination page and a tile appearance. Confirm to save the tile and stay in the library. If the Tessera skin offers its paired action alongside the standalone action, choose **Add to Tessera Home (standalone)**.
+From Tessera Home, select **Movies**. In Kodi’s native movie library, open an eligible movie’s context menu. Choose **Add to Tessera**, the destination page and a tile appearance. Confirm to save and stay in the library. Back returns to the canvas when Kodi preserves its window history. If the paired Tessera skin offers both actions, use **Add to Tessera Home (standalone)**.
 
-From a supported video with cast metadata, the same action may offer a verified actor. For favourites and supported smart playlists, use **Edit Home → Tile → Add content tile** inside Tessera Home. The **Playlists** shortcut opens the native video playlist browser for ordinary lists. Context entries depend on the current native container and the metadata Kodi provides, so some skin widgets or add-on-supplied rows only support selection from within Tessera Home.
+From a movie with verified cast metadata, the same action may offer an actor. For TV, music, actors, favourites and supported smart playlists, use **Edit Home → Tile → Add content tile**. The **Playlists** shortcut opens Kodi’s video playlist browser for ordinary lists. The native action requires an eligible library row and a live Movies visit from the canvas. On a fresh launch of the library, open Tessera Home first or select media in the canvas.
 
 ## Recover or remove
 

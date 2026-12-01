@@ -11,7 +11,7 @@ import xbmcvfs
 
 from resources.lib import adding, canvas_content, context_source, visual_selector
 from resources.lib.canvasstore import CanvasStore
-from resources.lib.identity import ADDON_ID, environment
+from resources.lib.identity import ADDON_ID, MOVIES_CONTEXT_VISIBLE, environment
 from resources.lib.lifecycle import try_lease
 
 TITLE = 'Add to Tessera Home'
@@ -49,12 +49,13 @@ def _add_context(dialog):
         origin = xbmcgui.getCurrentWindowId()
         scope = environment()
         monitor = xbmc.Monitor()
-        folder = xbmc.getInfoLabel('Container.FolderPath')
-        window = 'music' if folder.lower().startswith('musicdb://') else 'videos'
-        if not xbmc.getCondVisibility(f'Window.IsActive({window})'):
+        if not xbmc.getCondVisibility(MOVIES_CONTEXT_VISIBLE):
             raise adding.AddError(context_source.INVALID)
+        folder = xbmc.getInfoLabel('Container.FolderPath')
         item = getattr(sys, 'listitem', None)
         source = context_source.from_listitem(item, folder, xbmc.getInfoLabel('Container.PluginName'))
+        if source[0] != 'movie':
+            raise adding.AddError(context_source.INVALID)
         profile = Path(xbmcvfs.translatePath(xbmcaddon.Addon(ADDON_ID).getAddonInfo('profile')))
         if not profile.is_absolute():
             raise adding.AddError('Tessera Home needs a local Kodi profile.')
@@ -65,7 +66,7 @@ def _add_context(dialog):
 
         def interrupted():
             return (monitor.abortRequested() or xbmcgui.getCurrentWindowId() != origin
-                    or environment() != scope)
+                    or environment() != scope or not xbmc.getCondVisibility(MOVIES_CONTEXT_VISIBLE))
 
         saved = adding.run_add(CanvasStore(profile), dialog, interrupted,
                                lambda: _choose_subject(dialog, source, item), canvas_content.page_members,

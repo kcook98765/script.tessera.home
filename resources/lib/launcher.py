@@ -18,7 +18,8 @@ from . import (adding, canvas_content, kodi_content, living, local_sources, migr
                migration_ui, playlist_source, resource_art, styles, visual_selector)
 from .canvasstore import CanvasStore
 from .editor import Launcher
-from .identity import ADDON_ID, HOME_WINDOW, PREFIX, environment
+from .identity import (ADDON_ID, HOME_WINDOW, MOVIES_CONTEXT_PROPERTY, MOVIES_CONTEXT_SCOPE,
+                       PREFIX, environment)
 from .layout import BY_KEY
 from .lifecycle import STACK_TARGETS, ends_visit, try_lease
 from .resource_paths import ICON_PREFIX
@@ -311,13 +312,23 @@ def has_marker(window_id, prop, marker):
 
 
 def run_window(addon_path, store, caller, scope, temp, foreground):
+    home = xbmcgui.Window(HOME_WINDOW)
+    home.clearProperty(MOVIES_CONTEXT_PROPERTY)
+    try:
+        return _run_window(addon_path, store, caller, scope, temp, foreground, home)
+    finally:
+        # Includes setup failures, shutdown, and profile/skin changes.
+        home.clearProperty(MOVIES_CONTEXT_PROPERTY)
+
+
+def _run_window(addon_path, store, caller, scope, temp, foreground, home):
     monitor = xbmc.Monitor()
     window = TesseraWindow(XML, addon_path, 'Default', '1080i')
     window.events = deque()
     media = Path(addon_path) / 'resources' / 'skins' / 'Default' / 'media'
     ui = Launcher(window, store, media, Services())
     session_property = PREFIX + 'Session.' + sha256(str(store.path).encode()).hexdigest()[:24]
-    ui.restore_session(xbmcgui.Window(HOME_WINDOW).getProperty(session_property))
+    ui.restore_session(home.getProperty(session_property))
     marker = uuid4().hex
     marker_property = PREFIX + 'Window'
     window.setProperty(marker_property, marker)
@@ -327,7 +338,7 @@ def run_window(addon_path, store, caller, scope, temp, foreground):
         return None
     ui.owns_window = lambda: xbmcgui.getCurrentWindowId() == active
     parked = False
-    native_visit = False
+    native_visit = None
     try:
         deadline = monotonic() + 8
         next_check = 0.0
@@ -348,12 +359,18 @@ def run_window(addon_path, store, caller, scope, temp, foreground):
                         return None
                     parked = True
                     foreground.close()
+                # Only the existing parked pump may enable native context entry.
+                if native_visit == 'movies' and xbmc.getCondVisibility(MOVIES_CONTEXT_SCOPE):
+                    home.setProperty(MOVIES_CONTEXT_PROPERTY, 'true')
+                else:
+                    home.clearProperty(MOVIES_CONTEXT_PROPERTY)
                 # No renderer, input, or data polling during the native visit.
                 deadline = now + 8
                 monitor.waitForAbort(0.25)
                 continue
-            native_visit = False
+            native_visit = None
             if parked:
+                home.clearProperty(MOVIES_CONTEXT_PROPERTY)
                 if not window.init_pending and now >= deadline:
                     return None
                 if not window.init_pending or not try_lease(foreground, temp, 'ui'):
@@ -375,7 +392,7 @@ def run_window(addon_path, store, caller, scope, temp, foreground):
                     target, ui.target = ui.target, None
                     if ui.owns_window():
                         xbmc.executebuiltin(BY_KEY[target].action, True)
-                        native_visit = True
+                        native_visit = target
                     window.events.clear()
                     break
                 if ui.target:
@@ -397,8 +414,9 @@ def run_window(addon_path, store, caller, scope, temp, foreground):
                     monitor.waitForAbort(0.025)
     finally:
         try:
+            home.clearProperty(MOVIES_CONTEXT_PROPERTY)
             if not monitor.abortRequested() and environment() == scope:
-                xbmcgui.Window(HOME_WINDOW).setProperty(session_property, ui.session())
+                home.setProperty(session_property, ui.session())
             if not monitor.abortRequested() and has_marker(active, marker_property, marker) and ui.owns_window():
                 window.close()
             else:
